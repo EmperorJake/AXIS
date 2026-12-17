@@ -1138,8 +1138,8 @@ class IndustryProperties(object):
         self.plant_fields = kwargs.get("plant_fields", False)
         # not nml properties
         self.accept_cargo_types = kwargs.get("accept_cargo_types", None)
-        self.accept_cargos_with_input_ratios = kwargs.get(
-            "accept_cargos_with_input_ratios", None
+        self.accept_cargos_with_requirements = kwargs.get(
+            "accept_cargos_with_requirements", None
         )
         self.prod_cargo_types_with_multipliers = kwargs.get(
             "prod_cargo_types_with_multipliers", None
@@ -1147,6 +1147,7 @@ class IndustryProperties(object):
         self.prod_cargo_types_with_output_ratios = kwargs.get(
             "prod_cargo_types_with_output_ratios", None
         )
+        self.byproduct_cargo_types = kwargs.get("byproduct_cargo_types", None)
         self.prod_multiplier = kwargs.get("prod_multiplier", None)
         self.enabled = kwargs.get("enabled", False)
         self.override_default_construction_states = kwargs.get(
@@ -1363,19 +1364,6 @@ class Industry(object):
             result.append("CB_RESULT_NO_TEXT")
 
         return "return " + result[0]
-
-    def get_extra_text_string(self, economy):
-        accept_cargos_with_ratios = self.get_property(
-            "accept_cargos_with_input_ratios", economy
-        )
-        if len(accept_cargos_with_ratios) == 1:
-            extra_text_string = "STR_EMPTY"  # nothing useful to show where just one cargo is accepted eh
-        else:
-            if self.combined_cargos_boost_prod:
-                extra_text_string = "STR_EXTRA_TEXT_SECONDARY_COMBINATORY"
-            else:
-                extra_text_string = "STR_EXTRA_TEXT_SECONDARY_NON_COMBINATORY"
-        return "string(" + extra_text_string + ")"
 
     def get_intro_year(self, economy):
         # simple wrapper to get_property(), which sanitises intro_year from None to 0 if unspecified by economy
@@ -1842,14 +1830,11 @@ class IndustrySecondary(Industry):
         kwargs["life_type"] = "IND_LIFE_TYPE_PROCESSING"
         super().__init__(**kwargs)
         self.template = kwargs.get("template", "industry_secondary.pynml")
-        self.combined_cargos_boost_prod = kwargs.get(
-            "combined_cargos_boost_prod", False
-        )
         register_perm_storage_mapping(
             self.__class__.__name__,
             [
                 "closure_counter",  # months without delivery, same as primary industries
-                "current_production_ratio",  # in format n/8, calculated during prod cycle, permanent register used for ease of debugging
+                "unused",  # former production ratio; preserve savegame register positions
                 "total_cargo_produced_this_cycle",  # calculated during prod cycle, permanent register used for ease of debugging
                 # used by industry text window to display 'supplied' or not
                 "supplied_cycles_remaining_cargo_1",
@@ -1875,20 +1860,10 @@ class IndustrySecondary(Industry):
                 + "; secondary industries should not set prospect_chance"
             )
 
-    def get_prod_ratio(self, cargo_num, economy):
-        if cargo_num > len(
-            self.get_property("accept_cargos_with_input_ratios", economy)
-        ):
-            return 0
-        else:
-            return self.get_property("accept_cargos_with_input_ratios", economy)[
-                cargo_num - 1
-            ][1]
-
     def get_accept_cargo_types(self, economy):
         # method used here for (1) guarding against invalid values (2) so that it can be over-ridden by industry subclasses as needed
         accept_cargo_types = [
-            i[0] for i in self.get_property("accept_cargos_with_input_ratios", economy)
+            label for label, _ in self.get_property("accept_cargos_with_requirements", economy)
         ]
         # guard against too many cargos being defined
         if len(accept_cargo_types) > 8:
@@ -1901,18 +1876,15 @@ class IndustrySecondary(Industry):
             )
         return accept_cargo_types
 
-    def get_boost(self, supplied_cargo_num, boosted_cargo_num, economy):
-        if self.combined_cargos_boost_prod:
-            if boosted_cargo_num > len(
-                self.get_property("accept_cargos_with_input_ratios", economy)
-            ):
-                return 0
-            else:
-                return self.get_prod_ratio(supplied_cargo_num, economy)
-        return 0
+    def get_required_cargo_types(self, economy):
+        requirements = self.get_property("accept_cargos_with_requirements", economy)
+        assert all(
+            requirement in ("required", "optional") for _, requirement in requirements
+        ), "Invalid cargo requirement in " + self.id + " in economy " + economy.id
+        return [label for label, requirement in requirements if requirement == "required"]
 
     def get_prod_cargo_types(self, economy):
-        # secondary industry prod cargo uses output ratios of n/8 per cargo, which must sum to 8 for all cargos
+        # Secondary industry output ratios are units of output per eight input units.
         prod_cargo_types = self.get_property(
             "prod_cargo_types_with_output_ratios", economy
         )
@@ -1930,6 +1902,15 @@ class IndustrySecondary(Industry):
         ), "More than 8 produced cargos defined for %s in economy %s" % (
             self.id,
             economy.id,
+        )
+        # Main products share a maximum yield of eight units per eight inputs.
+        # Explicitly designated residual byproducts have their own separate yield.
+        byproduct_cargo_types = self.get_property("byproduct_cargo_types", economy) or []
+        product_ratio = sum(
+            ratio for label, ratio in prod_cargo_types if label not in byproduct_cargo_types
+        )
+        assert product_ratio <= 8, (
+            f"Combined product output ratio exceeds 8 for {self.id} in economy {economy.id}"
         )
         return prod_cargo_types
 

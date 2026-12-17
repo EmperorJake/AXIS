@@ -2,7 +2,7 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="biorefinery",
-    accept_cargos_with_input_ratios=[("GRAI", 6), ("SGBT", 6)],
+    accept_cargos_with_requirements=[("GRAI", "optional"), ("SGBT", "optional")],
     prod_cargo_types_with_output_ratios=[("RFPR", 4), ("PETR", 4)],
     prob_in_game="3",
     prob_map_gen="5",
@@ -14,9 +14,9 @@ industry = IndustrySecondary(
 )
 
 industry.economy_variations["STEELTOWN"].enabled = True
-industry.economy_variations["STEELTOWN"].accept_cargos_with_input_ratios = [
-    ("GRAI", 4),
-    ("FRUT", 4),  
+industry.economy_variations["STEELTOWN"].accept_cargos_with_requirements = [
+    ("GRAI", "optional"),
+    ("FRUT", "optional"),
 ]
 industry.economy_variations["STEELTOWN"].prod_cargo_types_with_output_ratios = [
     ("RFPR", 2),
@@ -25,22 +25,22 @@ industry.economy_variations["STEELTOWN"].prod_cargo_types_with_output_ratios = [
 ]
 
 industry.economy_variations["BASIC_TROPIC"].enabled = True
-industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_input_ratios = [
-    ("BIOM", 6),
-    ("OLSD", 6),  
-    ("GRAI", 6),
+industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_requirements = [
+    ("BIOM", "optional"),
+    ("OLSD", "optional"),
+    ("GRAI", "optional"),
 ]
 
 industry.economy_variations["BASIC_TEMPERATE"].enabled = True
-industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_input_ratios = [
-    ("SGBT", 6),
-    ("BIOM", 6),  
-    ("OLSD", 6),
+industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_requirements = [
+    ("SGBT", "optional"),
+    ("BIOM", "optional"),
+    ("OLSD", "optional"),
 ]
 industry.economy_variations["BASIC_TEMPERATE"].prod_cargo_types_with_output_ratios = [
-    ("RFPR", 5),
-    ("PETR", 4),
-    ("PLAS", 3),
+    ("RFPR", 3),
+    ("PETR", 3),
+    ("PLAS", 2),
 ]
 
 industry.add_tile(

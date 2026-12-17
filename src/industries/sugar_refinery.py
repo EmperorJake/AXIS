@@ -2,9 +2,9 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="sugar_refinery",
-    accept_cargos_with_input_ratios=[("MNSP", 3), ("SGBT", 5)],
-    combined_cargos_boost_prod=True,
+    accept_cargos_with_requirements=[("MNSP", "optional"), ("SGBT", "required")],
     prod_cargo_types_with_output_ratios=[("FOOD", 8)],
+    byproduct_cargo_types=["BIOM"],
     prob_in_game="3",
     prob_map_gen="5",
     map_colour="83",
@@ -24,10 +24,10 @@ industry = IndustrySecondary(
 industry.economy_variations['BETTER_LIVING_THROUGH_CHEMISTRY'].enabled = True
 
 industry.economy_variations["BASIC_TROPIC"].enabled = True
-industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_input_ratios = [
-    ("SGCN", 6),
-    ("PHOS", 1),
-    ("ENUM", 1),
+industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_requirements = [
+    ("SGCN", "required"),
+    ("PHOS", "optional"),
+    ("ENUM", "optional"),
 ]
 industry.economy_variations["BASIC_TROPIC"].prod_cargo_types_with_output_ratios = [
     ("SUGR", 6),

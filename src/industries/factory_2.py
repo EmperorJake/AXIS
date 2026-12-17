@@ -3,13 +3,12 @@ from industry import IndustrySecondary, TileLocationChecks
 # !! layout names will need set correctly
 industry = IndustrySecondary(
     id="factory_2",
-    accept_cargos_with_input_ratios=[
-        ("COPR", 2),
-        ("STEL", 2),
-        ("STWR", 2),
-        ("PLAS", 2),
+    accept_cargos_with_requirements=[
+        ("COPR", "required"),
+        ("STEL", "optional"),
+        ("STWR", "optional"),
+        ("PLAS", "required"),
     ],
-    combined_cargos_boost_prod=True,
     prod_cargo_types_with_output_ratios=[("POWR", 8)],
     prob_in_game="7",
     prob_map_gen="8",
@@ -22,11 +21,11 @@ industry = IndustrySecondary(
 industry.economy_variations['BETTER_LIVING_THROUGH_CHEMISTRY'].enabled = True
 
 industry.economy_variations["STEELTOWN"].enabled = True
-industry.economy_variations["STEELTOWN"].accept_cargos_with_input_ratios = [
-    ("LYE_", 2),
-    ("SASH", 2),
-    ("SALT", 2),
-    ("NH3_", 2),
+industry.economy_variations["STEELTOWN"].accept_cargos_with_requirements = [
+    ("LYE_", "required"),
+    ("SASH", "required"),
+    ("SALT", "optional"),
+    ("NH3_", "optional"),
 ]
 industry.economy_variations["STEELTOWN"].prod_cargo_types_with_output_ratios = [
     ("SOAP", 8),

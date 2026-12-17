@@ -1,7 +1,9 @@
 # AXIS changelog
 
-## Since 2.3.1
+## 2.4.0
 
+- Secondary industries now show required and optional inputs. Deliver every required cargo at least once every three months. Turn off **Require inputs for secondary industries** to use any accepted cargo.
+- Turn off **Allow farms to plant fields** to leave the land around farms free for landscaping. Both new settings are on by default.
 - Mixed Farms in Extreme Classic now produce Grain and Livestock. Grain replaces Oil Seeds.
 - Food, Goods and Vehicles once again have town growth effects. Vehicles use the water effect.
 - Alpine Climate was removed from the incompatible NewGRF list.

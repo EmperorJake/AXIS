@@ -2,13 +2,12 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="fertiliser_plant",
-    accept_cargos_with_input_ratios=[
-        ("UREA", 2),
-        ("POTA", 2),
-        ("PHAC", 2),
-        ("NHNO", 2),
+    accept_cargos_with_requirements=[
+        ("UREA", "optional"),
+        ("POTA", "optional"),
+        ("PHAC", "required"),
+        ("NHNO", "required"),
     ],
-    combined_cargos_boost_prod=True,
     prod_cargo_types_with_output_ratios=[("FMSP", 8)],
     prob_in_game="3",
     prob_map_gen="5",
@@ -22,17 +21,17 @@ industry = IndustrySecondary(
 industry.economy_variations['BETTER_LIVING_THROUGH_CHEMISTRY'].enabled = True
 
 industry.economy_variations["STEELTOWN"].enabled = True
-industry.economy_variations["STEELTOWN"].accept_cargos_with_input_ratios = [
-    ("NHNO", 6),
-    ("SLAG", 2),
-    ("ACID", 2),
+industry.economy_variations["STEELTOWN"].accept_cargos_with_requirements = [
+    ("NHNO", "required"),
+    ("SLAG", "optional"),
+    ("ACID", "optional"),
 ]
 
 industry.economy_variations["BASIC_TROPIC"].enabled = True
-industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_input_ratios = [
-    ("PHAC", 4),
-    ("BIOM", 2),
-    ("SLAG", 2),
+industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_requirements = [
+    ("PHAC", "required"),
+    ("BIOM", "optional"),
+    ("SLAG", "optional"),
 ]
 industry.economy_variations["BASIC_TROPIC"].prod_cargo_types_with_output_ratios = [
     ("FERT", 6),

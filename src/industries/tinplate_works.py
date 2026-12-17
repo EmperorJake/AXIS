@@ -2,8 +2,7 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="tinplate_works",
-    accept_cargos_with_input_ratios=[("STEL", 4), ("TIN_", 2), ("HYAC", 2)],
-    combined_cargos_boost_prod=True,
+    accept_cargos_with_requirements=[("STEL", "required"), ("TIN_", "required"), ("HYAC", "optional")],
     prod_cargo_types_with_output_ratios=[("TINP", 8)],
     prob_in_game="3",
     prob_map_gen="5",

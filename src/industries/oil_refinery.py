@@ -2,9 +2,9 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="oil_refinery",
-    accept_cargos_with_input_ratios=[("OIL_", 8)],
-    combined_cargos_boost_prod=True,
+    accept_cargos_with_requirements=[("OIL_", "required")],
     prod_cargo_types_with_output_ratios=[("PETR", 3), ("NAPH", 3), ("SULP", 2)],
+    byproduct_cargo_types=["CTAR", "SULP"],
     prob_in_game="3",
     prob_map_gen="5",
     map_colour="191",
@@ -17,9 +17,9 @@ industry = IndustrySecondary(
 industry.economy_variations['BETTER_LIVING_THROUGH_CHEMISTRY'].enabled = True
 
 industry.economy_variations["STEELTOWN"].enabled = True
-industry.economy_variations["STEELTOWN"].accept_cargos_with_input_ratios = [
-    ("OIL_", 7),
-    ("H2__", 1),
+industry.economy_variations["STEELTOWN"].accept_cargos_with_requirements = [
+    ("OIL_", "required"),
+    ("H2__", "optional"),
 ]
 industry.economy_variations["STEELTOWN"].prod_cargo_types_with_output_ratios = [
     ("RFPR", 4),
@@ -31,15 +31,15 @@ industry.economy_variations["STEELTOWN"].prod_cargo_types_with_output_ratios = [
 
 industry.economy_variations["BASIC_TROPIC"].enabled = True
 industry.economy_variations["BASIC_TROPIC"].prod_cargo_types_with_output_ratios = [
-    ("RFPR", 6),
-    ("PETR", 4),
+    ("RFPR", 5),
+    ("PETR", 3),
     ("SULP", 2),
 ]
 
 industry.economy_variations["BASIC_TEMPERATE"].enabled = True
 industry.economy_variations["BASIC_TEMPERATE"].prod_cargo_types_with_output_ratios = [
-    ("RFPR", 6),
-    ("PETR", 4),
+    ("RFPR", 5),
+    ("PETR", 3),
     ("CTAR", 4),
 ]
 

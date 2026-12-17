@@ -21,6 +21,7 @@
             </div>
         </div>
         <metal:filter use-macro="load: directory_filter.pt" />
+        <p>Check <strong>Accepted by</strong> to see which secondary industries need this cargo and which can use it as an extra input. <a href="get_started.html#inputs">How required and optional inputs work</a></p>
         <p>The full list includes unused definitions. A dash means no industry is listed. Town buildings may also accept deliveries.</p>
     </div>
     <br />
@@ -72,12 +73,16 @@
                                             <a href="industries.html#${produced_by.id}">${doc_helper.get_industry_name(produced_by, economy)}${(',', '')[repeat.produced_by.end]}</a>
                                         </tal:produced_by>
                                     </td>
-                                    <td tal:define="consumers doc_helper.industries_accepting_cargo(cargo, economy)">
-                                        <span tal:condition="cargo.id in ('passengers', 'mail')">Town buildings${"," if consumers else ""}</span>
-                                        <span tal:condition="cargo.id not in ('passengers', 'mail') and not consumers">—</span>
-                                        <tal:accepting_industries repeat="accepted_by consumers">
-                                            <a href="industries.html#${accepted_by.id}">${doc_helper.get_industry_name(accepted_by, economy)}${(',', '')[repeat.accepted_by.end]}</a>
-                                        </tal:accepting_industries>
+                                    <td tal:define="groups doc_helper.input_groups(economy, cargo=cargo)">
+                                        <div tal:condition="cargo.id in ('passengers', 'mail')">Town buildings</div>
+                                        <span tal:condition="cargo.id not in ('passengers', 'mail') and not groups">—</span>
+                                        <div tal:repeat="group groups" class="input-grouping">
+                                            <strong tal:condition="group[0]" class="input-role ${group[0]}">${'Required by' if group[0] == 'required' else 'Optional for'}</strong>
+                                            <strong tal:condition="not group[0] and len(groups) > 1" class="input-role">Also accepted by</strong>
+                                            <tal:consumers repeat="accepted_by group[1]">
+                                                <a href="industries.html#${accepted_by.id}">${doc_helper.get_industry_name(accepted_by, economy)}${(',', '')[repeat.accepted_by.end]}</a>
+                                            </tal:consumers>
+                                        </div>
                                     </td>
                                 </tr>
                             </tal:economy>

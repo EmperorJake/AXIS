@@ -2,11 +2,11 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="builders_yard",
-    accept_cargos_with_input_ratios=[
-        ("CMNT", 2),
-        ("MPAR", 2),
-        ("STWR", 2),
-        ("GLAS", 2),
+    accept_cargos_with_requirements=[
+        ("CMNT", "optional"),
+        ("MPAR", "optional"),
+        ("STWR", "optional"),
+        ("GLAS", "optional"),
     ],
     prod_cargo_types_with_output_ratios=[("GOOD", 8)],
     prob_in_game="12",

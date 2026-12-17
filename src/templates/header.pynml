@@ -85,6 +85,14 @@ grf {
 			def_value: 1;
 		}
 	}
+	param 11 {
+		require_secondary_inputs {
+			name: string(STR_PARAM_NAME_REQUIRE_SECONDARY_INPUTS);
+			desc: string(STR_PARAM_DESC_REQUIRE_SECONDARY_INPUTS);
+			type: bool;
+			def_value: 1;
+		}
+	}
 }
 
 basecost {

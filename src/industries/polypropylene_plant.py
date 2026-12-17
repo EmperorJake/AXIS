@@ -2,9 +2,8 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="polypropylene_plant",
-    accept_cargos_with_input_ratios=[("C3H6", 8)],
+    accept_cargos_with_requirements=[("C3H6", "required")],
     prod_cargo_types_with_output_ratios=[("PLAS", 8)],
-    combined_cargos_boost_prod=True,
     prob_in_game="3",
     prob_map_gen="5",
     map_colour="209",
@@ -17,9 +16,9 @@ industry = IndustrySecondary(
 industry.economy_variations['BETTER_LIVING_THROUGH_CHEMISTRY'].enabled = True
 
 industry.economy_variations["STEELTOWN"].enabled = True
-industry.economy_variations["STEELTOWN"].accept_cargos_with_input_ratios = [
-    ("C2H4", 5),
-    ("ACID", 3),
+industry.economy_variations["STEELTOWN"].accept_cargos_with_requirements = [
+    ("C2H4", "required"),
+    ("ACID", "optional"),
 ]
 industry.economy_variations["STEELTOWN"].prod_cargo_types_with_output_ratios = [
     ("RUBR", 8),

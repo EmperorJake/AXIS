@@ -2,9 +2,8 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="plastics_plant",
-    accept_cargos_with_input_ratios=[("CHLO", 4), ("C2H4", 4)],
+    accept_cargos_with_requirements=[("CHLO", "required"), ("C2H4", "required")],
     prod_cargo_types_with_output_ratios=[("PLAS", 3), ("COAT", 3)],
-    combined_cargos_boost_prod=True,
     prob_in_game="3",
     prob_map_gen="5",
     map_colour="209",
@@ -17,20 +16,20 @@ industry = IndustrySecondary(
 industry.economy_variations['BETTER_LIVING_THROUGH_CHEMISTRY'].enabled = True
 
 industry.economy_variations["STEELTOWN"].enabled = True
-industry.economy_variations["STEELTOWN"].accept_cargos_with_input_ratios = [
-    ("PLAS", 5),
-    ("MPAR", 3),
+industry.economy_variations["STEELTOWN"].accept_cargos_with_requirements = [
+    ("PLAS", "required"),
+    ("MPAR", "optional"),
 ]
 industry.economy_variations["STEELTOWN"].prod_cargo_types_with_output_ratios = [
-    ("PPAR", 6),
-    ("MNSP", 5),
+    ("PPAR", 4),
+    ("MNSP", 4),
 ]
 
 industry.economy_variations["BASIC_TROPIC"].enabled = True
-industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_input_ratios = [
-    ("PLAS", 2),
-    ("STEL", 2),
-    ("GLAS", 2),
+industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_requirements = [
+    ("PLAS", "required"),
+    ("STEL", "optional"),
+    ("GLAS", "optional"),
 ]
 industry.economy_variations["BASIC_TROPIC"].prod_cargo_types_with_output_ratios = [
     ("MNSP", 6),
@@ -38,9 +37,9 @@ industry.economy_variations["BASIC_TROPIC"].prod_cargo_types_with_output_ratios 
 ]
 
 industry.economy_variations["BASIC_TEMPERATE"].enabled = True
-industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_input_ratios = [
-    ("PLAS", 5),
-    ("MPAR", 3),
+industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_requirements = [
+    ("PLAS", "required"),
+    ("MPAR", "optional"),
 ]
 industry.economy_variations["BASIC_TEMPERATE"].prod_cargo_types_with_output_ratios = [
     ("MNSP", 6),

@@ -1,5 +1,6 @@
 """Offline checks for the generated AXIS manual. Run with make check-docs."""
 
+import json
 import re
 import sys
 import unittest
@@ -24,6 +25,8 @@ class Page(HTMLParser):
         self.filters = {}
         self.economy_rows = {}
         self.flow_items = {}
+        self.input_roles = {}
+        self.role = None
         self.text = path.read_text(encoding="utf-8")
         self.feed(self.text)
         self.close()
@@ -35,7 +38,12 @@ class Page(HTMLParser):
         if tag == "button" and "data-filter" in attrs:
             self.filters[attrs["data-filter"]] = attrs["aria-pressed"]
         if tag == "tr" and "data-economy" in attrs:
-            self.economy_rows.setdefault(attrs["data-economy"], []).append(self.entries[-1])
+            self.economy = attrs["data-economy"]
+            self.economy_rows.setdefault(self.economy, []).append(self.entries[-1])
+        if tag == "strong" and "input-role" in attrs.get("class", "").split():
+            self.role = next((r for r in ("required", "optional") if r in attrs["class"]), None)
+        if tag == "a" and self.role:
+            self.input_roles[self.economy, self.entries[-1], attrs["href"]] = self.role
         if "id" in attrs:
             self.ids.append(attrs["id"])
             if "row" in attrs.get("class", "").split():
@@ -49,6 +57,10 @@ class Page(HTMLParser):
         if tag == "meta" and attrs.get("http-equiv") == "refresh":
             self.links.append(attrs["content"].split("url=")[1])
         self.links.extend(re.findall(r"""url\(['"]?([^'")]+)""", attrs.get("style", "")))
+
+    def handle_endtag(self, tag):
+        if tag == "div":
+            self.role = None
 
 
 class ManualTests(unittest.TestCase):
@@ -124,9 +136,11 @@ class ManualTests(unittest.TestCase):
         try:
             with redirect_stdout(None):
                 import firs
+                from industry import IndustrySecondary
         finally:
             sys.path.pop(0)
         page = self.pages[DOCS / "html/economies.html"]
+        industry_roles, cargo_roles = {}, {}
         self.assertEqual(len(page.entries), len(firs.registered_economies))
         for slug, economy in zip(page.entries, firs.registered_economies):
             with self.subTest(economy=slug):
@@ -139,6 +153,7 @@ class ManualTests(unittest.TestCase):
                         if id_.startswith(slug + "--")}
                 self.assertEqual(set(rows), nodes)
                 edges = []
+                roles = {}
                 for key, industry in industries.items():
                     inputs = [cargos[c] for c in industry.get_accept_cargo_types(economy)
                               if c in cargos]
@@ -146,6 +161,17 @@ class ManualTests(unittest.TestCase):
                                if c in cargos]
                     self.assertCountEqual(rows[key]["data-inputs"].split(), inputs, key)
                     self.assertCountEqual(rows[key]["data-outputs"].split(), outputs, key)
+                    expected = {}
+                    if isinstance(industry, IndustrySecondary):
+                        for label, role in industry.get_property("accept_cargos_with_requirements", economy):
+                            if label not in cargos:
+                                continue
+                            cargo = cargos[label]
+                            expected[cargo] = role
+                            roles[cargo, key] = role
+                            industry_roles[slug, industry.id, "cargos.html#" + cargo[2:]] = role
+                            cargo_roles[slug, cargo[2:], "industries.html#" + industry.id] = role
+                    self.assertEqual(json.loads(rows[key].get("data-requirements", "{}")), expected, key)
                     edges.extend((c, key) for c in inputs)
                     edges.extend((key, c) for c in outputs)
                 town = {"c-mail", "c-passengers"} & nodes
@@ -155,7 +181,19 @@ class ManualTests(unittest.TestCase):
                 dot = (DOCS / "html" / (slug + ".dot")).read_text(encoding="utf-8")
                 self.assertCountEqual(re.findall(r'"([^"]+)" \[label=', dot), nodes | {"town"})
                 self.assertCountEqual(re.findall(r'"([^"]+)" -> "([^"]+)"', dot), edges)
+                labels = re.findall(r'"([^"]+)" -> "([^"]+)" .*label="(required|optional)"', dot)
+                self.assertEqual({(src, dst): role for src, dst, role in labels}, roles)
                 self.assertNotIn("&amp;", dot)
+        self.assertEqual(self.pages[DOCS / "html/industries.html"].input_roles, industry_roles)
+        self.assertEqual(self.pages[DOCS / "html/cargos.html"].input_roles, cargo_roles)
+
+    def test_input_guide(self):
+        guide = self.pages[DOCS / "html/get_started.html"]
+        for setting in ("Require inputs for secondary industries", "Allow farms to plant fields"):
+            self.assertIn(setting, guide.text)
+            self.assertIn(setting, (DOCS / "readme.txt").read_text(encoding="utf-8"))
+        self.assertIn("inputs", guide.ids)
+        self.assertIn("required, missing", guide.text)
 
     def test_content(self):
         for path in [*self.pages, DOCS / "readme.txt", DOCS / "changelog.txt"]:

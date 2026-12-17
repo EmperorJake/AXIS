@@ -2,8 +2,7 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="sheet_and_pipe_mill",
-    accept_cargos_with_input_ratios=[("STCB", 4), ("ZINC", 2), ("ACID", 2)],
-    combined_cargos_boost_prod=True,
+    accept_cargos_with_requirements=[("STCB", "required"), ("ZINC", "optional"), ("ACID", "optional")],
     prod_cargo_types_with_output_ratios=[("STSH", 8)],
     prob_in_game="3",
     prob_map_gen="5",
@@ -24,14 +23,14 @@ industry.economy_variations["BASIC_TEMPERATE"].enabled = True
 industry.economy_variations[
     "BASIC_TEMPERATE"
 ].prob_in_game = "0"  # do not build during gameplay
-industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_input_ratios = [
-    ("STEL", 4),
-    ("ZINC", 3),
-    ("ACID", 2),  
+industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_requirements = [
+    ("STEL", "required"),
+    ("ZINC", "optional"),
+    ("ACID", "optional"),
 ]
 industry.economy_variations["BASIC_TEMPERATE"].prod_cargo_types_with_output_ratios = [
-    ("MPAR", 6),
-    ("BDMT", 6),
+    ("MPAR", 4),
+    ("BDMT", 4),
 ]
 
 

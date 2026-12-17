@@ -2,8 +2,7 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="alumina_refinery",
-    accept_cargos_with_input_ratios=[("AORE", 6), ("LYE_", 2)],
-    combined_cargos_boost_prod=True,
+    accept_cargos_with_requirements=[("AORE", "required"), ("LYE_", "required")],
     prod_cargo_types_with_output_ratios=[("ALO_", 8)],
     prob_in_game="3",
     prob_map_gen="5",

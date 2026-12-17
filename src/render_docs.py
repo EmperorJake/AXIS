@@ -6,6 +6,7 @@ from hashlib import sha256
 from pathlib import Path
 
 import shutil
+import json
 import sys
 import os
 
@@ -19,6 +20,7 @@ import utils as utils
 import global_constants as global_constants
 from polar_fox import git_info
 import firs
+from industry import IndustrySecondary
 from industry_preview import render_previews
 from incompatible_grfs import incompatible_grfs
 
@@ -241,6 +243,28 @@ class DocHelper(object):
         result = sorted(result, key=self.get_cargo_name)
         return result
 
+    def cargo_requirement(self, industry, economy, cargo):
+        if isinstance(industry, IndustrySecondary):
+            requirements = dict(industry.get_property("accept_cargos_with_requirements", economy))
+            return requirements[cargo.cargo_label]
+        return None
+
+    def input_groups(self, economy, *, industry=None, cargo=None):
+        """Group either side of an acceptance link by its role in this economy."""
+        groups = {"required": [], "optional": [], None: []}
+        if industry is not None:
+            for item in self.cargos_accepted_by_industry(industry, economy):
+                groups[self.cargo_requirement(industry, economy, item)].append(item)
+        else:
+            for item in self.industries_accepting_cargo(cargo, economy):
+                groups[self.cargo_requirement(item, economy, cargo)].append(item)
+        return [(role, items) for role, items in groups.items() if items]
+
+    def cargo_is_byproduct(self, industry, economy, cargo):
+        return isinstance(industry, IndustrySecondary) and cargo.cargo_label in (
+            industry.get_property("byproduct_cargo_types", economy) or []
+        )
+
     def get_industry_colour(self, industry):
         return palette[int(industry.get_property("map_colour", None))]
 
@@ -255,7 +279,7 @@ class DocHelper(object):
             href = "cargos.html#" + cargo.id
             town = cargo.id in ("passengers", "mail")
             if town:
-                edges.extend([("town", key, href), (key, "town", href)])
+                edges.extend([("town", key, href, None), (key, "town", href, None)])
             cargos.append({
                 "key": key, "name": self.get_cargo_name(cargo), "href": href,
                 "label": cargo.cargo_label, "town": town,
@@ -265,13 +289,20 @@ class DocHelper(object):
             key = "i-" + industry.id
             inputs = self.cargos_accepted_by_industry(industry, economy)
             outputs = self.cargos_produced_by_industry(industry, economy)
-            edges.extend(("c-" + c.id, key, "cargos.html#" + c.id) for c in inputs)
-            edges.extend((key, "c-" + c.id, "cargos.html#" + c.id) for c in outputs)
+            requirements = {}
+            for cargo in inputs:
+                source = "c-" + cargo.id
+                role = self.cargo_requirement(industry, economy, cargo)
+                if role:
+                    requirements[source] = role
+                edges.append((source, key, "cargos.html#" + cargo.id, role))
+            edges.extend((key, "c-" + c.id, "cargos.html#" + c.id, None) for c in outputs)
             industries.append({
                 "key": key, "name": self.get_industry_name(industry, economy),
                 "href": "industries.html#" + industry.id,
                 "src": metadata["previews"][industry.id]["src"],
                 "inputs": " ".join("c-" + c.id for c in inputs),
+                "requirements": json.dumps(requirements) if requirements else None,
                 "outputs": " ".join("c-" + c.id for c in outputs),
             })
         for items in (cargos, industries):

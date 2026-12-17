@@ -2,14 +2,14 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="basic_oxygen_furnace",
-    accept_cargos_with_input_ratios=[
-        ("IRON", 4),
-        ("FECR", 2),
-        ("QLME", 1),
-        ("O2__", 1),
+    accept_cargos_with_requirements=[
+        ("IRON", "required"),
+        ("FECR", "optional"),
+        ("QLME", "required"),
+        ("O2__", "required"),
     ],
-    combined_cargos_boost_prod=True,
     prod_cargo_types_with_output_ratios=[("STCB", 3), ("STAL", 3), ("SLAG", 2)],
+    byproduct_cargo_types=["SLAG"],
     prob_in_game="3",
     prob_map_gen="5",
     map_colour="49",
@@ -33,11 +33,11 @@ industry.economy_variations["BASIC_TROPIC"].enabled = True
 industry.economy_variations[
     "BASIC_TROPIC"
 ].prob_in_game = "0"  # do not build during gameplay
-industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_input_ratios = [
-    ("IRON", 3),
-    ("SCMT", 3),  
-    ("QLME", 1),
-    ("RAMT", 1),  
+industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_requirements = [
+    ("IRON", "required"),
+    ("SCMT", "optional"),
+    ("QLME", "required"),
+    ("RAMT", "optional"),
 ]
 industry.economy_variations["BASIC_TROPIC"].prod_cargo_types_with_output_ratios = [
     ("STEL", 6),
@@ -48,10 +48,10 @@ industry.economy_variations["BASIC_TEMPERATE"].enabled = True
 industry.economy_variations[
     "BASIC_TEMPERATE"
 ].prob_in_game = "0"  # do not build during gameplay
-industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_input_ratios = [
-    ("IRON", 4),  
-    ("QLME", 2),
-    ("RAMT", 2),  
+industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_requirements = [
+    ("IRON", "required"),
+    ("QLME", "required"),
+    ("RAMT", "optional"),
 ]
 industry.economy_variations["BASIC_TEMPERATE"].prod_cargo_types_with_output_ratios = [
     ("STEL", 6),

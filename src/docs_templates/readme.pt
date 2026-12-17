@@ -7,6 +7,22 @@ Choose Extreme Classic, Steel City or Tropical Paradise in the AXIS
 NewGRF parameters before starting a game. Each uses all 64 cargo slots.
 Remove any other NewGRF that defines cargos.
 
+Production and farm fields
+--------------------------
+Both of these NewGRF parameters are on by default.
+
+Require inputs for secondary industries
+    Deliver every required cargo at least once every three months.
+    The industry window shows which cargos are missing. Until they all
+    arrive, the industry consumes deliveries without producing anything.
+    Optional cargos add to production once all requirements are met.
+    If every input is optional, any one works. Turn this setting off
+    to let all secondary industries produce from any accepted cargo.
+
+Allow farms to plant fields
+    Turn this off to keep farms from planting fields when built or
+    during play. It has no effect on production.
+
 Open index.html in the generated docs folder to read the manual.
 Source and build instructions are available at ${metadata['repo_url']}.
 

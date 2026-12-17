@@ -16,6 +16,12 @@ AXIS replaces OpenTTD’s industries and cargos with connected production chains
 
 For networks with several suppliers and customers, we recommend JGR’s Patch Pack with asymmetric equal distribution for all cargos and Balanced cargo delivery distribution. Compatible vehicle NewGRFs offer more transport options. They are optional in recent OpenTTD versions.
 
+### Supplying secondary industries
+
+Check the industry window for **required** and **optional** cargos. Deliver every required cargo at least once every three months. Each cargo has its own timer. While any requirement is missing, deliveries are consumed without output. Once all requirements are met, optional deliveries also count towards production. If every input is optional, any one works.
+
+Two AXIS NewGRF parameters are on by default. Turn off **Require inputs for secondary industries** to allow production from any accepted cargo. Turn off **Allow farms to plant fields** to decorate the land around farms yourself without changing production.
+
 ## 2.0 Economies
 
 Choose one of three economies in the AXIS NewGRF parameters before starting a game.

@@ -2,8 +2,7 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="dairy",
-    accept_cargos_with_input_ratios=[("MILK", 6)],
-    combined_cargos_boost_prod=True,
+    accept_cargos_with_requirements=[("MILK", "required")],
     prod_cargo_types_with_output_ratios=[("FOOD", 8)],
     prob_in_game="3",
     prob_map_gen="5",
@@ -19,26 +18,26 @@ industry = IndustrySecondary(
 )
 
 industry.economy_variations["BASIC_TEMPERATE"].enabled = True
-industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_input_ratios = [
-    ("MILK", 6),
-    ("MNSP", 2),
+industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_requirements = [
+    ("MILK", "required"),
+    ("MNSP", "optional"),
 ]
 industry.economy_variations["BASIC_TEMPERATE"].prod_cargo_types_with_output_ratios = [
-    ("FOOD", 8),
+    ("FOOD", 6),
     ("EOIL", 2),
 ]
 
 industry.economy_variations['BETTER_LIVING_THROUGH_CHEMISTRY'].enabled = True
-industry.economy_variations['BETTER_LIVING_THROUGH_CHEMISTRY'].accept_cargos_with_input_ratios = [('MILK', 6), ('MNSP', 2)]
+industry.economy_variations['BETTER_LIVING_THROUGH_CHEMISTRY'].accept_cargos_with_requirements = [('MILK', "required"), ('MNSP', "optional")]
 
 
 industry.economy_variations["BASIC_TROPIC"].enabled = True
-industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_input_ratios = [
-    ("MILK", 6),
-    ("MNSP", 2),
+industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_requirements = [
+    ("MILK", "required"),
+    ("MNSP", "optional"),
 ]
 industry.economy_variations["BASIC_TROPIC"].prod_cargo_types_with_output_ratios = [
-    ("FOOD", 8),
+    ("FOOD", 6),
     ("EOIL", 2),
 ]
 

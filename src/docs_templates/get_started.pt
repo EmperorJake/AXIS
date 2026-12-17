@@ -28,7 +28,7 @@
     <ol>
         <li>Find <strong>AXIS</strong> in OpenTTD’s online content browser, or <a href="code_reference.html#compiling">build the GRF from source</a> and place <code>axis.grf</code> in your <code>newgrf</code> folder.</li>
         <li>Open <strong>NewGRF Settings</strong> and add AXIS to the active list. Each economy uses all 64 cargo slots. Remove other sets that define cargos and check the <a href="code_reference.html#incompatible-grfs">incompatible NewGRFs</a>.</li>
-        <li>Select AXIS, open its parameters and choose one <strong>Economy</strong>. Apply the changes before generating the map.</li>
+        <li>Select AXIS, open its parameters and choose one <strong>Economy</strong>. Review the <a href="#parameters">production and map settings</a>. Apply the changes before generating the map.</li>
     </ol>
     <p>A compatible vehicle set gives you more transport options. Recent OpenTTD versions can also use the default vehicles. Check which wagons can carry or refit to each cargo before buying them.</p>
 
@@ -37,9 +37,59 @@
        Take the grain to a <a href="industries.html#brewery">Brewery</a>, then use the <a href="cargos.html#alcohol">Alcohol</a> entry to find a customer in the same economy.</p>
     <p>Follow the <strong>Accepts</strong> and <strong>Produces</strong> columns on the <a href="industries.html">Industries</a> page to extend a route. Start with <a href="cargos.html">Cargos</a> when you already know what you want to carry.</p>
 
+    <h2 id="inputs">Required and optional inputs</h2>
+    <p>Secondary industries turn deliveries into products. Filter the <a href="industries.html">industry directory</a> by your economy and check <strong>Accepts</strong> before you build a route. The same cargo can be essential to one factory and optional at another.</p>
+    <ul>
+        <li><strong class="required">Required</strong> — deliver each of these cargos at least once every three months. A delivery keeps that cargo supplied for 27 production cycles (about three months). The cargos can arrive on different vehicles and in different amounts.</li>
+        <li><strong class="optional">Optional</strong> — these deliveries add to production while every required input is supplied. If all inputs are optional, any one will work. For example, the <a href="economies.html#steel_city--i-biorefinery">Steel City Biorefinery</a> can run on Grain alone, Produce alone or both.</li>
+    </ul>
+    <p><strong>If a required cargo is missing, the industry consumes deliveries without producing anything.</strong> Open the industry window and look for <strong>required, missing</strong> in red. Restore that service first. The delivery that completes the set counts towards production, but the industry cannot recover earlier loads.</p>
+
+    <h3>Starting a Bakery in Tropical Paradise</h3>
+    <ol>
+        <li>Send <a href="cargos.html#flour">Flour</a> to the <a href="economies.html#tropical_paradise--i-bakery">Bakery</a>. The window shows Flour as supplied. The first load produces nothing while Sugar is missing.</li>
+        <li>Deliver eight units of <a href="cargos.html#sugar">Sugar</a> while Flour is still supplied. Both requirements are now met and the Bakery produces eight units of Food.</li>
+        <li>Keep both routes running. You can now send Packaging, Edible Oil or Food Additives for extra Food. If the Sugar service lapses, even a full train of Flour will produce nothing until Sugar arrives again.</li>
+    </ol>
+    <h3>How much cargo will you get?</h3>
+    <p>Once all requirements are met, every unit delivered counts equally. Secondary industries release output in batches of eight input units. Smaller amounts carry over to the next batch. Regular products total at most eight units per batch. Byproducts can take the total above eight.</p>
+    <p>At the <a href="economies.html#extreme_classic--i-brewery">Extreme Classic Brewery</a>, Grain is required and Produce and Packaging are optional. Six units of Grain followed by two of Packaging make a full batch. You get six units of Alcohol and two units of Biomass as a byproduct.</p>
+
     <h2 id="parameters">Production and game settings</h2>
-    <p>Arable, Cotton, Dairy, Mixed and Sheep Farms plant fields when built and periodically during play. To decorate the land yourself, turn off <strong>Allow farms to plant fields</strong> in the AXIS parameters before starting a game.</p>
-    <p>Deliver <a href="cargos.html#farm_supplies">Farm Supplies</a> or <a href="cargos.html#engineering_supplies">Engineering Supplies</a> regularly to primary industries that accept them. AXIS parameters let you adjust the supply requirements and production percentages for the Enhanced and Crankin’ It levels.</p>
-    <p>Other parameters control whether new industries can open during play and how far offshore marine industries can appear. For networks with several suppliers and customers, the project recommends asymmetric equal distribution for all cargos and Balanced cargo delivery distribution in JGR’s Patch Pack.</p>
+    <p>Open <strong>NewGRF Settings</strong>, select AXIS and set its parameters before generating your map.</p>
+    <table class="table table-striped">
+        <thead><tr><th scope="col">AXIS parameter</th><th scope="col">Default</th><th scope="col">What it changes</th></tr></thead>
+        <tbody>
+            <tr>
+                <th scope="row">Require inputs for secondary industries</th>
+                <td>On</td>
+                <td>Enforces the <a href="#inputs">required inputs</a> above. Turn it off to produce from any accepted cargo. The manual still shows the default requirements.</td>
+            </tr>
+            <tr>
+                <th scope="row">Allow farms to plant fields</th>
+                <td>On</td>
+                <td>Arable, Cotton, Dairy, Mixed and Sheep Farms plant fields when built and periodically during play. Turn it off to decorate the surrounding land yourself. Production stays the same.</td>
+            </tr>
+            <tr>
+                <th scope="row">Allow industries spawning during gameplay</th>
+                <td>Off</td>
+                <td>Turn it on to let new industries appear at random after map generation.</td>
+            </tr>
+            <tr>
+                <th scope="row">Maximum coastal distance of marine industries in tiles</th>
+                <td>0 (no limit)</td>
+                <td>Choose 1–255 tiles to limit how far offshore marine industries can appear.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Boosting primary production</h3>
+    <p>Farms and mines that accept <a href="cargos.html#farm_supplies">Farm Supplies</a> or <a href="cargos.html#engineering_supplies">Engineering Supplies</a> keep producing at the Normal level without them. Deliveries over the last three months determine the boost. You can adjust the crate threshold and percentage of Normal production separately for each level.</p>
+    <ul>
+        <li><strong>Enhanced</strong> defaults to ${global_constants.FARM_MINE_SUPPLY_REQUIREMENT} crates for 150% of Normal production.</li>
+        <li><strong>Crankin’ It</strong> defaults to ${5 * global_constants.FARM_MINE_SUPPLY_REQUIREMENT} crates for 300% of Normal production.</li>
+    </ul>
+    <p>Ports with supply bonuses need eight times those amounts in accepted cargo. Check the industry window for the current targets.</p>
+    <p>For networks with several suppliers and customers, the project recommends asymmetric equal distribution for all cargos and Balanced cargo delivery distribution in JGR’s Patch Pack.</p>
 </div>
 </tal:main_template>

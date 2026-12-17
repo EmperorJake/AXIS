@@ -2,8 +2,7 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="cement_plant",
-    accept_cargos_with_input_ratios=[("COAL", 2), ("CLAY", 2), ("LIME", 4)],
-    combined_cargos_boost_prod=True,
+    accept_cargos_with_requirements=[("COAL", "required"), ("CLAY", "optional"), ("LIME", "required")],
     prod_cargo_types_with_output_ratios=[("CMNT", 8)],
     prob_in_game="3",
     prob_map_gen="5",
@@ -18,34 +17,34 @@ industry = IndustrySecondary(
 industry.economy_variations['BETTER_LIVING_THROUGH_CHEMISTRY'].enabled = True
 
 industry.economy_variations["STEELTOWN"].enabled = True
-industry.economy_variations["STEELTOWN"].accept_cargos_with_input_ratios = [
-    ("PETR", 2),
-    ("SAND", 2),
-    ("LIME", 4),
+industry.economy_variations["STEELTOWN"].accept_cargos_with_requirements = [
+    ("PETR", "required"),
+    ("SAND", "optional"),
+    ("LIME", "required"),
 ]
 industry.economy_variations["STEELTOWN"].prod_cargo_types_with_output_ratios = [
-    ("QLME", 6),
-    ("CMNT", 6),
+    ("QLME", 4),
+    ("CMNT", 4),
 ]
 
 industry.economy_variations["IN_A_HOT_COUNTRY"].enabled = True
-industry.economy_variations["IN_A_HOT_COUNTRY"].accept_cargos_with_input_ratios = [
-    ("PETR", 2),
-    ("CLAY", 2),
-    ("GRVL", 4),
+industry.economy_variations["IN_A_HOT_COUNTRY"].accept_cargos_with_requirements = [
+    ("PETR", "required"),
+    ("CLAY", "optional"),
+    ("GRVL", "required"),
 ]
 industry.economy_variations["IN_A_HOT_COUNTRY"].prod_cargo_types_with_output_ratios = [
     ("BDMT", 8)
 ]
-# industry.economy_variations['IN_A_HOT_COUNTRY'].accept_cargos_with_input_ratios = [('COAL', 2), ('CLAY', 2), ('GRVL', 4)]
+# industry.economy_variations['IN_A_HOT_COUNTRY'].accept_cargos_with_requirements = [('COAL', 'required'), ('CLAY', 'optional'), ('GRVL', 'required')]
 # industry.economy_variations['IN_A_HOT_COUNTRY'].prod_cargo_types_with_output_ratios = [('CMNT', 8)]
 
 industry.economy_variations["BASIC_TROPIC"].enabled = True
-industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_input_ratios = [
-    ("COKE", 2),
-    ("SAND", 2),  
-    ("LIME", 2),  
-    ("SLAG", 2),  
+industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_requirements = [
+    ("COKE", "required"),
+    ("SAND", "optional"),
+    ("LIME", "required"),
+    ("SLAG", "optional"),
 ]
 industry.economy_variations["BASIC_TROPIC"].prod_cargo_types_with_output_ratios = [
     ("BDMT", 6),
@@ -53,11 +52,11 @@ industry.economy_variations["BASIC_TROPIC"].prod_cargo_types_with_output_ratios 
 ]
 
 industry.economy_variations["BASIC_TEMPERATE"].enabled = True
-industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_input_ratios = [
-    ("CMNT", 2), 
-    ("COKE", 2),
-    ("SAND", 2),  
-    ("LIME", 2),  
+industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_requirements = [
+    ("CMNT", "optional"),
+    ("COKE", "required"),
+    ("SAND", "optional"),
+    ("LIME", "required"),
 ]
 industry.economy_variations["BASIC_TEMPERATE"].prod_cargo_types_with_output_ratios = [
     ("BDMT", 6),

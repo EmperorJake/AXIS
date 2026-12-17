@@ -2,7 +2,7 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="slag_grinding_plant",
-    accept_cargos_with_input_ratios=[("SLAG", 8)],
+    accept_cargos_with_requirements=[("SLAG", "required")],
     prod_cargo_types_with_output_ratios=[("CMNT", 8)],
     prob_in_game="3",
     prob_map_gen="5",
@@ -28,8 +28,8 @@ industry.economy_variations[
 
 industry.economy_variations["BASIC_TEMPERATE"].enabled = True
 industry.economy_variations["BASIC_TEMPERATE"].prod_cargo_types_with_output_ratios = [
-    ("CMNT", 8),
-    ("FERT", 5),
+    ("CMNT", 5),
+    ("FERT", 3),
 ]
 
 industry.add_tile(

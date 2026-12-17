@@ -2,13 +2,13 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="wire_and_section_mill",
-    accept_cargos_with_input_ratios=[("STCB", 3), ("SOAP", 1), ("ALUM", 2), ("COPR", 2)],
-    combined_cargos_boost_prod=True,
+    accept_cargos_with_requirements=[("STCB", "required"), ("SOAP", "optional"), ("ALUM", "optional"), ("COPR", "optional")],
     prod_cargo_types_with_output_ratios=[
         ("MPAR", 4),
         ("STWR", 3),
         ("SCMT", 1),
     ],  # balance is deliberate, steel sections need to feed wharf, vehicle chain is already well supplied
+    byproduct_cargo_types=["SCMT"],
     prob_in_game="3",
     prob_map_gen="5",
     map_colour="43",

@@ -2,8 +2,7 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="machine_shop",
-    accept_cargos_with_input_ratios=[("STEL", 8), ("PETR", 8)],
-    combined_cargos_boost_prod=True,
+    accept_cargos_with_requirements=[("STEL", "optional"), ("PETR", "optional")],
     prod_cargo_types_with_output_ratios=[("FMSP", 4), ("ENSP", 4)],
     prob_in_game="3",
     prob_map_gen="5",
@@ -16,12 +15,12 @@ industry = IndustrySecondary(
 )
 
 industry.economy_variations["STEELTOWN"].enabled = True
-industry.economy_variations["STEELTOWN"].accept_cargos_with_input_ratios = [
-    ("POWR", 2),
-    ("VENG", 2),
-    ("VPTS", 2),
-    ("MPAR", 1),
-    ("COAT", 1),
+industry.economy_variations["STEELTOWN"].accept_cargos_with_requirements = [
+    ("POWR", "required"),
+    ("VENG", "required"),
+    ("VPTS", "required"),
+    ("MPAR", "optional"),
+    ("COAT", "optional"),
 ]
 industry.economy_variations["STEELTOWN"].prod_cargo_types_with_output_ratios = [
     ("GOOD", 4),
@@ -30,12 +29,12 @@ industry.economy_variations["STEELTOWN"].prod_cargo_types_with_output_ratios = [
 ]
 
 industry.economy_variations["BASIC_TROPIC"].enabled = True
-industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_input_ratios = [
-    ("STEL", 3),
-    ("GLAS", 2),
-    ("VPTS", 2),
-    ("TYRE", 1),
-#    ("COAT", 1),
+industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_requirements = [
+    ("STEL", "required"),
+    ("GLAS", "optional"),
+    ("VPTS", "required"),
+    ("TYRE", "optional"),
+#    ("COAT", "optional"),
 ]
 industry.economy_variations["BASIC_TROPIC"].prod_cargo_types_with_output_ratios = [
     ("GOOD", 4),
@@ -44,12 +43,12 @@ industry.economy_variations["BASIC_TROPIC"].prod_cargo_types_with_output_ratios 
 ]
 
 industry.economy_variations["BASIC_TEMPERATE"].enabled = True
-industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_input_ratios = [
-    ("POWR", 3),
-    ("VPTS", 2),
-    ("MPAR", 2),
-    ("TYRE", 2),
-    ("GLAS", 2),
+industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_requirements = [
+    ("POWR", "required"),
+    ("VPTS", "required"),
+    ("MPAR", "required"),
+    ("TYRE", "optional"),
+    ("GLAS", "optional"),
 ]
 industry.economy_variations["BASIC_TEMPERATE"].prod_cargo_types_with_output_ratios = [
     ("GOOD", 4),

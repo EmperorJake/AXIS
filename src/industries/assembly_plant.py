@@ -2,13 +2,12 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="assembly_plant",
-    accept_cargos_with_input_ratios=[
-        ("VPTS", 2),
-        ("VBOD", 2),
-        ("VENG", 2),
-        ("TYRE", 4),
+    accept_cargos_with_requirements=[
+        ("VPTS", "required"),
+        ("VBOD", "required"),
+        ("VENG", "required"),
+        ("TYRE", "required"),
     ],
-    combined_cargos_boost_prod=True,
     prod_cargo_types_with_output_ratios=[("VEHI", 6), ("ENSP", 1), ("FMSP", 1)],
     prob_in_game="3",
     prob_map_gen="5",
@@ -28,12 +27,12 @@ industry.economy_variations["BASIC_TROPIC"].enabled = True
 industry.economy_variations[
     "BASIC_TROPIC"
 ].prob_in_game = "1"  # low chance of build during gameplay
-industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_input_ratios = [
-    ("STEL", 2),
-    ("GLAS", 2),  
-    ("VPTS", 2),
-    ("TYRE", 1),  
-    ("COAT", 1),  
+industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_requirements = [
+    ("STEL", "required"),
+    ("GLAS", "optional"),
+    ("VPTS", "required"),
+    ("TYRE", "required"),
+    ("COAT", "optional"),
 ]
 industry.economy_variations["BASIC_TROPIC"].prod_cargo_types_with_output_ratios = [
     ("VEHI", 6),
@@ -43,13 +42,13 @@ industry.economy_variations["BASIC_TEMPERATE"].enabled = True
 industry.economy_variations[
     "BASIC_TEMPERATE"
 ].prob_in_game = "1"  # low chance of build during gameplay
-industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_input_ratios = [
-    ("STEL", 3),
-    ("GLAS", 2),  
-    ("VPTS", 2),
-    ("MPAR", 2), 
-    ("TYRE", 2),  
-    ("COAT", 2),  
+industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_requirements = [
+    ("STEL", "required"),
+    ("GLAS", "optional"),
+    ("VPTS", "required"),
+    ("MPAR", "optional"),
+    ("TYRE", "required"),
+    ("COAT", "optional"),
     
 ]
 industry.economy_variations["BASIC_TEMPERATE"].prod_cargo_types_with_output_ratios = [

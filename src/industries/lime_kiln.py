@@ -2,10 +2,9 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="lime_kiln",
-    accept_cargos_with_input_ratios=[
-        ("LIME", 8)
+    accept_cargos_with_requirements=[
+        ("LIME", "required")
     ],  # no fuel source, at least in Steeltown, it's better for gameplay - assume natural gas fuel
-    combined_cargos_boost_prod=True,
     prod_cargo_types_with_output_ratios=[("QLME", 6), ("FMSP", 2)],
     prob_in_game="3",
     prob_map_gen="5",
@@ -22,18 +21,18 @@ industry.economy_variations["STEELTOWN"].enabled = True
 industry.economy_variations[
     "STEELTOWN"
 ].prob_in_game = "1"  # low probability of build during gameplay
-industry.economy_variations["STEELTOWN"].accept_cargos_with_input_ratios = [
-    ("LIME", 6),
-    ("PETR", 2),
+industry.economy_variations["STEELTOWN"].accept_cargos_with_requirements = [
+    ("LIME", "required"),
+    ("PETR", "optional"),
 ]
 industry.economy_variations["STEELTOWN"].prod_cargo_types_with_output_ratios = [
     ("QLME", 8),
 ]
 
 industry.economy_variations["BASIC_TROPIC"].enabled = True
-industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_input_ratios = [
-    ("LIME", 6),
-    ("PETR", 2),
+industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_requirements = [
+    ("LIME", "required"),
+    ("PETR", "optional"),
 ]
 industry.economy_variations["BASIC_TROPIC"].prod_cargo_types_with_output_ratios = [
     ("QLME", 6),
@@ -41,9 +40,9 @@ industry.economy_variations["BASIC_TROPIC"].prod_cargo_types_with_output_ratios 
 ]
 
 industry.economy_variations["BASIC_TEMPERATE"].enabled = True
-industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_input_ratios = [
-    ("LIME", 6),
-    ("PETR", 2),
+industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_requirements = [
+    ("LIME", "required"),
+    ("PETR", "optional"),
 ]
 industry.economy_variations["BASIC_TEMPERATE"].prod_cargo_types_with_output_ratios = [
     ("QLME", 6),

@@ -19,6 +19,13 @@
         return el;
     }
 
+    // A cargo may be required by one customer and optional for another.
+    function connection(from, to) {
+        const role = to.requirements?.[from.key];
+        const name = from.name + " → " + to.name + (role ? " (" + role + ")" : "");
+        return {role, name};
+    }
+
     // Lay out the whole network only when requested. Cycles (e.g. supplies)
     // affect placement, but arrows always follow the real cargo direction.
     function network(nodes, cargos, town, slug) {
@@ -47,8 +54,9 @@
         map.append(lines);
         for (const edge of graph.edges()) {
             const data = graph.edge(edge);
-            const name = graph.node(edge.v).node.name + " → " + graph.node(edge.w).node.name;
+            const {name, role} = connection(graph.node(edge.v).node, graph.node(edge.w).node);
             const line = svg("a", {class: "trace", href: "#" + data.cargo.row.id, "aria-label": name});
+            if (role) line.classList.add(role);
             const title = svg("title", {});
             title.textContent = name;
             const d = "M" + data.points.map(p => p.x + "," + p.y).join(" L");
@@ -109,7 +117,8 @@
             for (const row of rows) {
                 const key = row.dataset.key;
                 const name = row.querySelector(".item-name").textContent;
-                nodes.set(key, {key, name, row, inputs: [], outputs: []});
+                const requirements = JSON.parse(row.dataset.requirements || "{}");
+                nodes.set(key, {key, name, row, requirements, inputs: [], outputs: []});
                 group.append(new Option(name, key));
                 row.querySelector(".trace").hidden = false;
             }
@@ -186,13 +195,17 @@
             });
             if (!neighbors.length) stack.append(element("span", "no-link", incoming ? "No inputs" : "No outputs"));
             neighbors.forEach((other, i) => {
+                const {role, name} = incoming ? connection(other, focus) : connection(focus, other);
                 const box = card(other, false);
+                if (role) {
+                    box.querySelector(".item-name").append(element("small", "input-role " + role, role));
+                }
                 stack.append(box);
                 const outer = (slots - neighbors.length + 1 + 2 * i) * 50;
                 const inner = slots * 50 + (2 * i + 1 - neighbors.length) * Math.min(9, 28 / neighbors.length);
                 const [y1, y2] = incoming ? [outer, inner] : [inner, outer];
-                const name = incoming ? other.name + " → " + focus.name : focus.name + " → " + other.name;
                 const edge = svg("a", {class: "trace", href: "#" + (other.row || focus.row).id, "aria-label": name});
+                if (role) edge.classList.add(role);
                 const title = svg("title", {});
                 title.textContent = name;
                 const d = 'M0 ' + y1 + ' C48 ' + y1 + ' 52 ' + y2 + ' 94 ' + y2;
@@ -264,7 +277,7 @@
             mapButton.setAttribute("aria-pressed", String(mapping));
             fit.hidden = !mapping;
             caption.textContent = mapping
-                ? "Drag to pan. Select a node or line to explore its flow. Use the menu to locate a node."
+                ? "Drag to pan. Select a node or line to follow it. Dashed lines show optional inputs."
                 : hint;
             setZoom(100);
         }

@@ -2,9 +2,9 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="aluminium_plant",
-    accept_cargos_with_input_ratios=[("ALO_", 8)],
-    combined_cargos_boost_prod=True,
+    accept_cargos_with_requirements=[("ALO_", "required")],
     prod_cargo_types_with_output_ratios=[("ALUM", 8)],
+    byproduct_cargo_types=["SLAG"],
     prob_in_game="3",
     prob_map_gen="5",
     map_colour="19",
@@ -17,10 +17,10 @@ industry = IndustrySecondary(
 industry.economy_variations['BETTER_LIVING_THROUGH_CHEMISTRY'].enabled = True
 
 industry.economy_variations["STEELTOWN"].enabled = True
-industry.economy_variations["STEELTOWN"].accept_cargos_with_input_ratios = [
-    ("ALO_", 4),
-    ("SCMT", 2),
-    ("COKE", 2),
+industry.economy_variations["STEELTOWN"].accept_cargos_with_requirements = [
+    ("ALO_", "required"),
+    ("SCMT", "optional"),
+    ("COKE", "required"),
 ]
 industry.economy_variations["STEELTOWN"].prod_cargo_types_with_output_ratios = [
     ("ALUM", 7),
@@ -28,11 +28,11 @@ industry.economy_variations["STEELTOWN"].prod_cargo_types_with_output_ratios = [
 ]
 
 industry.economy_variations["BASIC_TEMPERATE"].enabled = True
-industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_input_ratios = [
-    ("AORE", 4),
-    ("SCMT", 4),
-    ("COKE", 2),
-    ("ACID", 2),
+industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_requirements = [
+    ("AORE", "required"),
+    ("SCMT", "optional"),
+    ("COKE", "required"),
+    ("ACID", "optional"),
 ]
 industry.economy_variations["BASIC_TEMPERATE"].prod_cargo_types_with_output_ratios = [
     ("ALUM", 7),

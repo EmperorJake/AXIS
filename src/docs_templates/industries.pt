@@ -21,7 +21,8 @@
             </div>
         </div>
         <metal:filter use-macro="load: directory_filter.pt" />
-        <p>The full list includes unused definitions.</p>
+        <p>Supply every <strong class="required">required</strong> input about once every three months. <strong class="optional">Optional</strong> inputs add to production when all requirements are met. <a href="get_started.html#inputs">How secondary industries work</a></p>
+        <p>Byproducts are extra outputs. The full list includes unused definitions.</p>
     </div>
     <br />
     <tal:industries repeat="item doc_helper.get_registered_industries_sorted_by_name()">
@@ -59,17 +60,18 @@
                                             </a>
                                         </strong>
                                     </th>
-                                    <td style="width:36%;">
-                                        <tal:cargos repeat="cargo doc_helper.cargos_accepted_by_industry(industry, economy)">
-                                            <a href="cargos.html#${cargo.id}">${doc_helper.get_cargo_name(cargo)}${(',', '')[repeat.cargo.end]}</a>
-                                        </tal:cargos>
-                                        <tal:no_cargos condition="len(doc_helper.cargos_accepted_by_industry(industry, economy)) == 0">
-                                            <span class="muted">Nothing</span>
-                                        </tal:no_cargos>
+                                    <td style="width:36%;" tal:define="groups doc_helper.input_groups(economy, industry=industry)">
+                                        <div tal:repeat="group groups" class="input-grouping">
+                                            <strong tal:condition="group[0]" class="input-role ${group[0]}">${group[0].capitalize()}</strong>
+                                            <tal:cargos repeat="cargo group[1]">
+                                                <a href="cargos.html#${cargo.id}">${doc_helper.get_cargo_name(cargo)}${(',', '')[repeat.cargo.end]}</a>
+                                            </tal:cargos>
+                                        </div>
+                                        <span tal:condition="not groups" class="muted">Nothing</span>
                                     </td>
                                     <td style="width:36%;">
                                         <tal:cargos repeat="cargo doc_helper.cargos_produced_by_industry(industry, economy)">
-                                            <a href="cargos.html#${cargo.id}">${doc_helper.get_cargo_name(cargo)}${(',', '')[repeat.cargo.end]}</a>
+                                            <a href="cargos.html#${cargo.id}">${doc_helper.get_cargo_name(cargo)}</a><span tal:condition="doc_helper.cargo_is_byproduct(industry, economy, cargo)" class="muted"> (byproduct)</span>${(',', '')[repeat.cargo.end]}
                                         </tal:cargos>
                                         <tal:no_cargos condition="len(doc_helper.cargos_produced_by_industry(industry, economy)) == 0">
                                             <span class="muted">Nothing</span>

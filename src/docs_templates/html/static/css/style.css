@@ -262,6 +262,33 @@ select { max-width: 100%; padding: 8px 12px; color: var(--ink); background: var(
 .row[id] .counts { overflow-wrap: anywhere; text-transform: none; }
 .row[id] .img-responsive { margin-inline: auto; background: radial-gradient(ellipse at center, #203746, transparent 70%); }
 .muted { color: var(--muted); }
+.input-grouping + .input-grouping { margin-top: 10px; }
+.input-role {
+    display: block;
+    font: 700 13px/1.35 var(--display);
+    text-transform: uppercase;
+    letter-spacing: .05em;
+}
+strong.required, .input-role.required { color: #ffb267; }
+strong.optional, .input-role.optional { color: #77e1bc; }
+.get_started .table { max-width: 82ch; font-size: 16px; }
+.get_started .table th { color: var(--ink); }
+.get_started .table thead th { white-space: nowrap; }
+@media (max-width: 640px) {
+    .get_started .table, .get_started .table tbody { display: block; }
+    .get_started .table thead { display: block; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .get_started .table tbody tr {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        padding: 14px;
+        border-top: 1px solid var(--edge);
+        gap: 8px 12px;
+    }
+    .get_started .table tbody tr > * { border: 0; padding: 0; }
+    .get_started .table tbody td:first-of-type { color: var(--accent); font-size: 14px; }
+    .get_started .table tbody td:first-of-type::before { content: "Default "; }
+    .get_started .table tbody td:last-child { grid-column: 1 / -1; }
+}
 .back-link { display: block; width: fit-content; margin-left: auto; color: var(--muted); font-size: 14px; }
 .table { font-size: 14px; background: #0e1923; }
 .table, .table > thead > tr > th, .table > tbody > tr > th, .table > tbody > tr > td {

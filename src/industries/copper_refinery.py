@@ -2,9 +2,9 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="copper_refinery",
-    accept_cargos_with_input_ratios=[("CORE", 5), ("RFPR", 3)],
-    combined_cargos_boost_prod=True,
+    accept_cargos_with_requirements=[("CORE", "required"), ("RFPR", "optional")],
     prod_cargo_types_with_output_ratios=[("COPR", 8)],
+    byproduct_cargo_types=["SLAG", "SULP", "SUAC"],
     prob_in_game="3",
     prob_map_gen="5",
     map_colour="64",
@@ -16,10 +16,10 @@ industry = IndustrySecondary(
 )
 
 industry.economy_variations["BASIC_TROPIC"].enabled = True
-industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_input_ratios = [
-    ("COCO", 4),
-    ("SCMT", 2),
-    ("COKE", 2),
+industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_requirements = [
+    ("COCO", "required"),
+    ("SCMT", "optional"),
+    ("COKE", "required"),
 ]
 industry.economy_variations["BASIC_TROPIC"].prod_cargo_types_with_output_ratios = [
     ("COPR", 5),
@@ -28,14 +28,14 @@ industry.economy_variations["BASIC_TROPIC"].prod_cargo_types_with_output_ratios 
 ]
 
 industry.economy_variations["IN_A_HOT_COUNTRY"].enabled = True
-# industry.economy_variations['IN_A_HOT_COUNTRY'].accept_cargos_with_input_ratios = [('COCO', 8)]
+# industry.economy_variations['IN_A_HOT_COUNTRY'].accept_cargos_with_requirements = [('COCO', 'required')]
 # industry.economy_variations['IN_A_HOT_COUNTRY'].prod_cargo_types_with_output_ratios = [('COPR', 4), ('SULP', 4)]
 
 industry.economy_variations["STEELTOWN"].enabled = True
-industry.economy_variations["STEELTOWN"].accept_cargos_with_input_ratios = [
-    ("COCO", 4),
-    ("SCMT", 2),
-    ("ACID", 2),
+industry.economy_variations["STEELTOWN"].accept_cargos_with_requirements = [
+    ("COCO", "required"),
+    ("SCMT", "optional"),
+    ("ACID", "required"),
 ]
 industry.economy_variations["STEELTOWN"].prod_cargo_types_with_output_ratios = [
     ("COPR", 6),
@@ -44,10 +44,10 @@ industry.economy_variations["STEELTOWN"].prod_cargo_types_with_output_ratios = [
 ]
 
 industry.economy_variations["BASIC_TEMPERATE"].enabled = True
-industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_input_ratios = [
-    ("CORE", 4),
-    ("SCMT", 2),
-    ("ACID", 2),
+industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_requirements = [
+    ("CORE", "required"),
+    ("SCMT", "optional"),
+    ("ACID", "required"),
 ]
 industry.economy_variations["BASIC_TEMPERATE"].prod_cargo_types_with_output_ratios = [
     ("COPR", 7),

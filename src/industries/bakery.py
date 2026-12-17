@@ -2,14 +2,13 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="bakery",
-    accept_cargos_with_input_ratios=[
-        ("BAKE", 3),
-        ("SUGR", 2),
-        ("ENUM", 1),
-        ("EOIL", 1),
-        ("MNSP", 1),
+    accept_cargos_with_requirements=[
+        ("BAKE", "required"),
+        ("SUGR", "required"),
+        ("ENUM", "optional"),
+        ("EOIL", "optional"),
+        ("MNSP", "optional"),
     ],
-    combined_cargos_boost_prod=True,
     prod_cargo_types_with_output_ratios=[("FOOD", 8)],
     prob_map_gen="10",
     prob_in_game="10",

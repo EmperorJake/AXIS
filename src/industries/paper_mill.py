@@ -2,8 +2,7 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="paper_mill",
-    accept_cargos_with_input_ratios=[("KAOL", 2), ("WOOD", 4), ("SULP", 2)],
-    combined_cargos_boost_prod=True,
+    accept_cargos_with_requirements=[("KAOL", "optional"), ("WOOD", "required"), ("SULP", "optional")],
     prod_cargo_types_with_output_ratios=[("GOOD", 8)],
     prob_in_game="3",
     prob_map_gen="5",
@@ -17,35 +16,35 @@ industry = IndustrySecondary(
 )
 
 industry.economy_variations["BASIC_ARCTIC"].enabled = True
-industry.economy_variations["BASIC_ARCTIC"].accept_cargos_with_input_ratios = [
-    ("KAOL", 2),
-    ("WOOD", 4),
-    ("SULP", 2),
+industry.economy_variations["BASIC_ARCTIC"].accept_cargos_with_requirements = [
+    ("KAOL", "optional"),
+    ("WOOD", "required"),
+    ("SULP", "optional"),
 ]
 industry.economy_variations["BASIC_ARCTIC"].prod_cargo_types_with_output_ratios = [
     ("PAPR", 8)
 ]
 
 industry.economy_variations["BASIC_TROPIC"].enabled = True
-industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_input_ratios = [
-    ("WOOD", 4),
-    ("CLAY", 2),
-    ("SUAC", 2),
+industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_requirements = [
+    ("WOOD", "required"),
+    ("CLAY", "optional"),
+    ("SUAC", "optional"),
 ]
 industry.economy_variations["BASIC_TROPIC"].prod_cargo_types_with_output_ratios = [
-    ("GOOD", 4),
-    ("MNSP", 7),
+    ("GOOD", 3),
+    ("MNSP", 5),
 ]
 
 industry.economy_variations["BASIC_TEMPERATE"].enabled = True
-industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_input_ratios = [
-    ("CLAY", 2),
-    ("WOOD", 4),
-    ("SULP", 2),
+industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_requirements = [
+    ("CLAY", "optional"),
+    ("WOOD", "required"),
+    ("SULP", "optional"),
 ]
 industry.economy_variations["BASIC_TEMPERATE"].prod_cargo_types_with_output_ratios = [
-    ("PAPR", 6),
-    ("MNSP", 8),
+    ("PAPR", 3),
+    ("MNSP", 5),
 ]
 
 # industry uses layouts and sprites from default game, no custom layouts etc

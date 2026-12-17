@@ -2,8 +2,7 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="appliance_factory",
-    accept_cargos_with_input_ratios=[("GLAS", 2), ("STEL", 2), ("PLAS", 2)],
-    combined_cargos_boost_prod=True,
+    accept_cargos_with_requirements=[("GLAS", "optional"), ("STEL", "required"), ("PLAS", "required")],
     prod_cargo_types_with_output_ratios=[("GOOD", 8)],
     prob_in_game="7",
     prob_map_gen="8",
@@ -16,29 +15,29 @@ industry = IndustrySecondary(
 industry.economy_variations['BETTER_LIVING_THROUGH_CHEMISTRY'].enabled = True
 
 industry.economy_variations['STEELTOWN'].enabled = True
-industry.economy_variations["STEELTOWN"].accept_cargos_with_input_ratios = [
-    ("STAL", 2),
-    ("STSH", 2),  
-    ("GLAS", 1),
-    ("PPAR", 1),
-    ("POWR", 1),
-    ("TYRE", 1),
+industry.economy_variations["STEELTOWN"].accept_cargos_with_requirements = [
+    ("STAL", "optional"),
+    ("STSH", "required"),
+    ("GLAS", "optional"),
+    ("PPAR", "optional"),
+    ("POWR", "required"),
+    ("TYRE", "optional"),
 ]
 
 industry.economy_variations["BASIC_TROPIC"].enabled = True
-industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_input_ratios = [
-    ("MPAR", 4),
-    ("GLAS", 2),
-    ("PLAS", 2),
-    ("TYRE", 2),
+industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_requirements = [
+    ("MPAR", "required"),
+    ("GLAS", "optional"),
+    ("PLAS", "required"),
+    ("TYRE", "optional"),
 ]
 
 industry.economy_variations["BASIC_TEMPERATE"].enabled = True
-industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_input_ratios = [
-    ("MPAR", 4),
-    ("POWR", 4),
-    ("GLAS", 2),
-    ("PLAS", 2),
+industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_requirements = [
+    ("MPAR", "required"),
+    ("POWR", "required"),
+    ("GLAS", "optional"),
+    ("PLAS", "required"),
 ]
 
 industry.add_tile(

@@ -2,7 +2,7 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="junk_yard",
-    accept_cargos_with_input_ratios=[("RCYC", 6)],
+    accept_cargos_with_requirements=[("RCYC", "required")],
     prod_cargo_types_with_output_ratios=[("SCMT", 3)],
     prob_in_game="3",
     prob_map_gen="10",

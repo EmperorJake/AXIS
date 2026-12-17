@@ -2,9 +2,9 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="ethylene_cracker",
-    accept_cargos_with_input_ratios=[("NAPH", 8)],
-    combined_cargos_boost_prod=True,
+    accept_cargos_with_requirements=[("NAPH", "required")],
     prod_cargo_types_with_output_ratios=[("C2H4", 4), ("C3H6", 3)],
+    byproduct_cargo_types=["COKE", "SULP"],
     prob_in_game="3",
     prob_map_gen="5",
     map_colour="191",
@@ -17,9 +17,9 @@ industry = IndustrySecondary(
 industry.economy_variations['BETTER_LIVING_THROUGH_CHEMISTRY'].enabled = True
 
 industry.economy_variations['STEELTOWN'].enabled = True
-industry.economy_variations["STEELTOWN"].accept_cargos_with_input_ratios = [
-    ('RFPR', 5), 
-    ('CTAR', 3)
+industry.economy_variations["STEELTOWN"].accept_cargos_with_requirements = [
+    ('RFPR', "optional"),
+    ('CTAR', "optional")
 ]
 industry.economy_variations["STEELTOWN"].prod_cargo_types_with_output_ratios = [
     ("C2H4", 5),
@@ -27,9 +27,9 @@ industry.economy_variations["STEELTOWN"].prod_cargo_types_with_output_ratios = [
 ]
 
 industry.economy_variations['BASIC_TEMPERATE'].enabled = True
-industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_input_ratios = [
-    ('RFPR', 4), 
-    ('CTAR', 4)
+industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_requirements = [
+    ('RFPR', "optional"),
+    ('CTAR', "optional")
 ]
 industry.economy_variations["BASIC_TEMPERATE"].prod_cargo_types_with_output_ratios = [
     ("PETR", 5),

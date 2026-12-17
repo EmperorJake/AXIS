@@ -2,9 +2,8 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="chemical_plant",
-    accept_cargos_with_input_ratios=[("OIL_", 4), ("NITR", 4)],
+    accept_cargos_with_requirements=[("OIL_", "required"), ("NITR", "required")],
     prod_cargo_types_with_output_ratios=[("RFPR", 8)],
-    combined_cargos_boost_prod=True,
     prob_in_game="3",
     prob_map_gen="5",
     map_colour="191",
@@ -15,22 +14,22 @@ industry = IndustrySecondary(
 )
 
 industry.economy_variations["BASIC_TROPIC"].enabled = True
-industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_input_ratios = [
-    ("SALT", 2),
-    ("NITR", 2),  
-    ("RFPR", 2),  
+industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_requirements = [
+    ("SALT", "optional"),
+    ("NITR", "required"),
+    ("RFPR", "required"),
 ]
 industry.economy_variations["BASIC_TROPIC"].prod_cargo_types_with_output_ratios = [
-    ("ACET", 6),
-    ("ENUM", 4),
+    ("ACET", 5),
+    ("ENUM", 3),
 ]
 
 industry.economy_variations["BASIC_ARCTIC"].enabled = True
-industry.economy_variations["BASIC_ARCTIC"].accept_cargos_with_input_ratios = [
-    ("SULP", 2),
-    ("PHOS", 2),
-    ("NH3_", 2),
-    ("POTA", 2),
+industry.economy_variations["BASIC_ARCTIC"].accept_cargos_with_requirements = [
+    ("SULP", "optional"),
+    ("PHOS", "required"),
+    ("NH3_", "required"),
+    ("POTA", "optional"),
 ]
 industry.economy_variations["BASIC_ARCTIC"].prod_cargo_types_with_output_ratios = [
     ("FERT", 4),
@@ -40,12 +39,12 @@ industry.economy_variations["BASIC_ARCTIC"].prod_cargo_types_with_output_ratios 
 # should be Specialty Chemicals Plant, and should also accept ACID??
 # also this should not be forced to be near port in BLTC
 industry.economy_variations['BETTER_LIVING_THROUGH_CHEMISTRY'].enabled = True
-industry.economy_variations['BETTER_LIVING_THROUGH_CHEMISTRY'].accept_cargos_with_input_ratios = [('SASH', 1), ('LYE_', 2), ('NH3_', 2), ('CHLO', 2), ('PHAC', 1)]
+industry.economy_variations['BETTER_LIVING_THROUGH_CHEMISTRY'].accept_cargos_with_requirements = [('SASH', "optional"), ('LYE_', "optional"), ('NH3_', "required"), ('CHLO', "optional"), ('PHAC', "optional")]
 industry.economy_variations['BETTER_LIVING_THROUGH_CHEMISTRY'].prod_cargo_types_with_output_ratios = [('SOAP', 4), ('ENUM', 4)]
 
 """
 industry.economy_variations['IN_A_HOT_COUNTRY'].enabled = True
-industry.economy_variations['IN_A_HOT_COUNTRY'].accept_cargos_with_input_ratios = [('SULP', 2), ('PHOS', 2), ('NH3_', 2), ('POTA', 2)]
+industry.economy_variations['IN_A_HOT_COUNTRY'].accept_cargos_with_requirements = [('SULP', 'optional'), ('PHOS', 'required'), ('NH3_', 'required'), ('POTA', 'optional')]
 industry.economy_variations['IN_A_HOT_COUNTRY'].prod_cargo_types_with_output_ratios = [('FMSP', 4), ('BOOM', 4)]
 """
 

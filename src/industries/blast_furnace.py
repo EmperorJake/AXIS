@@ -2,9 +2,9 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="blast_furnace",
-    accept_cargos_with_input_ratios=[("IORE", 3), ("COAL", 2), ("SCMT", 3)],
-    combined_cargos_boost_prod=True,
+    accept_cargos_with_requirements=[("IORE", "required"), ("COAL", "required"), ("SCMT", "optional")],
     prod_cargo_types_with_output_ratios=[("STEL", 8)],
+    byproduct_cargo_types=["SLAG"],
     prob_in_game="3",
     prob_map_gen="5",
     map_colour="10",
@@ -15,10 +15,10 @@ industry = IndustrySecondary(
 )
 
 industry.economy_variations["STEELTOWN"].enabled = True
-industry.economy_variations["STEELTOWN"].accept_cargos_with_input_ratios = [
-    ("IORE", 3),
-    ("COKE", 3),
-    ("LIME", 2),
+industry.economy_variations["STEELTOWN"].accept_cargos_with_requirements = [
+    ("IORE", "required"),
+    ("COKE", "required"),
+    ("LIME", "required"),
 ]
 industry.economy_variations["STEELTOWN"].prod_cargo_types_with_output_ratios = [
     ("IRON", 6),
@@ -34,10 +34,10 @@ industry.economy_variations["BASIC_TROPIC"].enabled = True
 industry.economy_variations[
     "BASIC_TROPIC"
 ].prob_in_game = "0"  # do not build during gameplay
-industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_input_ratios = [
-    ("IORE", 4),
-    ("COKE", 3),
-    ("LIME", 2),
+industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_requirements = [
+    ("IORE", "required"),
+    ("COKE", "required"),
+    ("LIME", "required"),
 ]
 industry.economy_variations["BASIC_TROPIC"].prod_cargo_types_with_output_ratios = [
     ("IRON", 6),
@@ -48,10 +48,10 @@ industry.economy_variations["BASIC_TEMPERATE"].enabled = True
 industry.economy_variations[
     "BASIC_TEMPERATE"
 ].prob_in_game = "0"  # do not build during gameplay
-industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_input_ratios = [
-    ("IORE", 4),
-    ("COKE", 3),
-    ("LIME", 2),
+industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_requirements = [
+    ("IORE", "required"),
+    ("COKE", "required"),
+    ("LIME", "required"),
 ]
 industry.economy_variations["BASIC_TEMPERATE"].prod_cargo_types_with_output_ratios = [
     ("IRON", 6),

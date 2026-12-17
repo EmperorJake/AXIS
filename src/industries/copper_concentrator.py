@@ -2,9 +2,9 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="copper_concentrator",
-    accept_cargos_with_input_ratios=[("CORE", 4), ("SUAC", 2), ("QLME", 2)],
-    combined_cargos_boost_prod=True,
+    accept_cargos_with_requirements=[("CORE", "required"), ("SUAC", "required"), ("QLME", "optional")],
     prod_cargo_types_with_output_ratios=[("COCO", 8)],
+    byproduct_cargo_types=["RAMT"],
     prob_in_game="3",
     prob_map_gen="5",
     map_colour="64",

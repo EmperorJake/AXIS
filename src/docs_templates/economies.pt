@@ -35,6 +35,7 @@
                 </div>
                 <div class="flow-caption">
                     <span>Select a connection to follow it. Open <b>↗</b> for details.</span>
+                    <a href="get_started.html#inputs">Required and optional inputs</a>
                     <a download="" href="${slug}.dot">Download .dot ↓</a>
                 </div>
             </div>
@@ -48,7 +49,7 @@
                         </div>
                         <ul aria-label="${kind.capitalize()}">
                             <li tal:repeat="item items" id="${slug}--${item.key}" data-key="${item.key}"
-                                tal:attributes="data-inputs item.get('inputs'); data-outputs item.get('outputs'); data-town 'true' if item.get('town') else None">
+                                tal:attributes="data-inputs item.get('inputs'); data-outputs item.get('outputs'); data-requirements item.get('requirements'); data-town 'true' if item.get('town') else None">
                                 <a href="${item.href}">
                                     <span tal:condition="kind == 'cargos'" class="cargo-art" aria-hidden="true"
                                           style="background-position: -${item.x}px -${item.y}px"></span>

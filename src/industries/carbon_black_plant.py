@@ -2,7 +2,7 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="carbon_black_plant",
-    accept_cargos_with_input_ratios=[("CTAR", 8)],
+    accept_cargos_with_requirements=[("CTAR", "required")],
     prod_cargo_types_with_output_ratios=[("CBLK", 4), ("COKE", 4)],
     prob_in_game="3",
     prob_map_gen="5",

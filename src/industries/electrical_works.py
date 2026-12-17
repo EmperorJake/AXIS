@@ -4,8 +4,7 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="electrical_works",
-    accept_cargos_with_input_ratios=[("STAL", 3), ("COPR", 2), ("RFPR", 1), ("STWR", 1), ("PPAR", 1)],
-    combined_cargos_boost_prod=True,
+    accept_cargos_with_requirements=[("STAL", "optional"), ("COPR", "required"), ("RFPR", "optional"), ("STWR", "optional"), ("PPAR", "optional")],
     prod_cargo_types_with_output_ratios=[("POWR", 8)],
     prob_in_game="3",
     prob_map_gen="5",
@@ -19,23 +18,23 @@ industry.economy_variations['STEELTOWN'].enabled = True
 
 
 industry.economy_variations["BASIC_TROPIC"].enabled = True
-industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_input_ratios = [
-    ("COPR", 2),
-    ("SUAC", 2),
-    ("PLAS", 2),
-    ("RAMT", 2),
+industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_requirements = [
+    ("COPR", "required"),
+    ("SUAC", "optional"),
+    ("PLAS", "required"),
+    ("RAMT", "optional"),
 ]
 industry.economy_variations["BASIC_TROPIC"].prod_cargo_types_with_output_ratios = [
-    ("VPTS", 6),
-    ("GOOD", 6),
+    ("VPTS", 4),
+    ("GOOD", 4),
 ]
 
 industry.economy_variations["BASIC_TEMPERATE"].enabled = True
-industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_input_ratios = [
-    ("COPR", 2),
-    ("TYRE", 2),
-    ("PLAS", 2),
-    ("RAMT", 2),
+industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_requirements = [
+    ("COPR", "required"),
+    ("TYRE", "optional"),
+    ("PLAS", "required"),
+    ("RAMT", "optional"),
 ]
 industry.economy_variations["BASIC_TEMPERATE"].prod_cargo_types_with_output_ratios = [
     ("POWR", 6),

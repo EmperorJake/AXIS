@@ -2,7 +2,7 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="supply_yard",
-    accept_cargos_with_input_ratios=[],
+    accept_cargos_with_requirements=[],
     prod_cargo_types_with_output_ratios=[("ENSP", 4), ("FMSP", 4)],
     prob_in_game="3",
     prob_map_gen="5",
@@ -13,42 +13,42 @@ industry = IndustrySecondary(
 )
 
 industry.economy_variations['BETTER_LIVING_THROUGH_CHEMISTRY'].enabled = True
-industry.economy_variations['BETTER_LIVING_THROUGH_CHEMISTRY'].accept_cargos_with_input_ratios = [('VEHI', 8), ('PETR', 8)]
+industry.economy_variations['BETTER_LIVING_THROUGH_CHEMISTRY'].accept_cargos_with_requirements = [('VEHI', "optional"), ('PETR', "optional")]
 
 industry.economy_variations["IN_A_HOT_COUNTRY"].enabled = True
-industry.economy_variations["IN_A_HOT_COUNTRY"].accept_cargos_with_input_ratios = [
-    ("BDMT", 8),
-    ("PETR", 8),
-    ("GOOD", 8),
+industry.economy_variations["IN_A_HOT_COUNTRY"].accept_cargos_with_requirements = [
+    ("BDMT", "optional"),
+    ("PETR", "optional"),
+    ("GOOD", "optional"),
 ]
-# industry.economy_variations['IN_A_HOT_COUNTRY'].accept_cargos_with_input_ratios = [('CMNT', 8), ('PETR', 8), ('VEHI', 8), ('BOOM', 8), ('WDPR', 8)]
+# industry.economy_variations['IN_A_HOT_COUNTRY'].accept_cargos_with_requirements = [('CMNT', 'optional'), ('PETR', 'optional'), ('VEHI', 'optional'), ('BOOM', 'optional'), ('WDPR', 'optional')]
 
 industry.economy_variations["STEELTOWN"].enabled = True
-industry.economy_variations["STEELTOWN"].accept_cargos_with_input_ratios = [
-    ("NHNO", 8),
-    ("VEHI", 8),  
-    ("PETR", 8),
-    ("TYRE", 8),
+industry.economy_variations["STEELTOWN"].accept_cargos_with_requirements = [
+    ("NHNO", "optional"),
+    ("VEHI", "optional"),
+    ("PETR", "optional"),
+    ("TYRE", "optional"),
 ]
 industry.economy_variations["STEELTOWN"].prod_cargo_types_with_output_ratios = [
     ("ENSP", 8),
 ]
 
 industry.economy_variations["BASIC_TROPIC"].enabled = True
-industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_input_ratios = [
-    ("VEHI", 8),  
-    ("PETR", 8),
-    ("BOOM", 8),
+industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_requirements = [
+    ("VEHI", "optional"),
+    ("PETR", "optional"),
+    ("BOOM", "optional"),
 ]
 industry.economy_variations["BASIC_TROPIC"].prod_cargo_types_with_output_ratios = [
     ("ENSP", 8),
 ]
 
 industry.economy_variations["BASIC_TEMPERATE"].enabled = True
-industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_input_ratios = [
-    ("VEHI", 8),  
-    ("PETR", 8),
-    ("BOOM", 8),
+industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_requirements = [
+    ("VEHI", "optional"),
+    ("PETR", "optional"),
+    ("BOOM", "optional"),
 ]
 industry.economy_variations["BASIC_TEMPERATE"].prod_cargo_types_with_output_ratios = [
     ("ENSP", 8),

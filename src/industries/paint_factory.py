@@ -2,13 +2,12 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="paint_factory",
-    accept_cargos_with_input_ratios=[
-        ("GLAS", 2),
-        ("PLAS", 2),
-        ("ALUM", 2),
-        ("TINP", 2),
+    accept_cargos_with_requirements=[
+        ("GLAS", "optional"),
+        ("PLAS", "required"),
+        ("ALUM", "optional"),
+        ("TINP", "optional"),
     ],
-    combined_cargos_boost_prod=True,
     prod_cargo_types_with_output_ratios=[("MNSP", 8)],
     prob_in_game="7",
     prob_map_gen="8",
@@ -21,40 +20,40 @@ industry = IndustrySecondary(
 industry.economy_variations['BETTER_LIVING_THROUGH_CHEMISTRY'].enabled = True
 
 industry.economy_variations["STEELTOWN"].enabled = True
-industry.economy_variations["STEELTOWN"].accept_cargos_with_input_ratios = [
-    ("RFPR", 2),
-    ("QLME", 2),
-    ("CBLK", 2),
-    ("PLAS", 2),
-    ("MNSP", 2),
+industry.economy_variations["STEELTOWN"].accept_cargos_with_requirements = [
+    ("RFPR", "required"),
+    ("QLME", "optional"),
+    ("CBLK", "optional"),
+    ("PLAS", "required"),
+    ("MNSP", "optional"),
 ]
 industry.economy_variations["STEELTOWN"].prod_cargo_types_with_output_ratios = [
-    ("COAT", 6),
-    ("GOOD", 4),
+    ("COAT", 5),
+    ("GOOD", 3),
 ]
 
 industry.economy_variations["BASIC_TROPIC"].enabled = True
-industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_input_ratios = [
-    ("RFPR", 2),
-    ("QLME", 2),
-    ("ACET", 2),
-    ("PLAS", 2),
+industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_requirements = [
+    ("RFPR", "required"),
+    ("QLME", "optional"),
+    ("ACET", "optional"),
+    ("PLAS", "required"),
 ]
 industry.economy_variations["BASIC_TROPIC"].prod_cargo_types_with_output_ratios = [
-    ("COAT", 6),
-    ("GOOD", 4),
+    ("COAT", 5),
+    ("GOOD", 3),
 ]
 
 industry.economy_variations["BASIC_TEMPERATE"].enabled = True
-industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_input_ratios = [
-    ("RFPR", 2),
-    ("QLME", 2),
-    ("PLAS", 2),
-    ("MNSP", 2),
+industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_requirements = [
+    ("RFPR", "required"),
+    ("QLME", "optional"),
+    ("PLAS", "required"),
+    ("MNSP", "optional"),
 ]
 industry.economy_variations["BASIC_TEMPERATE"].prod_cargo_types_with_output_ratios = [
-    ("COAT", 6),
-    ("GOOD", 4),
+    ("COAT", 5),
+    ("GOOD", 3),
 ]
 
 industry.add_tile(

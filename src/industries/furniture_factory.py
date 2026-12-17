@@ -2,9 +2,8 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="furniture_factory",
-    accept_cargos_with_input_ratios=[("WDPR", 6), ("COAT", 2)],
+    accept_cargos_with_requirements=[("WDPR", "required"), ("COAT", "optional")],
     prod_cargo_types_with_output_ratios=[("FURN", 8)],
-    combined_cargos_boost_prod=True,
     prob_in_game="7",
     prob_map_gen="8",
     map_colour="186",
@@ -16,12 +15,12 @@ industry = IndustrySecondary(
 industry.economy_variations['BETTER_LIVING_THROUGH_CHEMISTRY'].enabled = True
 
 industry.economy_variations["BASIC_TROPIC"].enabled = True
-industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_input_ratios = [
-    ("WDPR", 4),
-    ("TEXT", 2),
-    ("MPAR", 2),
-    ("GLAS", 2),
-    ("COAT", 2),
+industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_requirements = [
+    ("WDPR", "required"),
+    ("TEXT", "required"),
+    ("MPAR", "optional"),
+    ("GLAS", "optional"),
+    ("COAT", "optional"),
 ]
 industry.economy_variations["BASIC_TROPIC"].prod_cargo_types_with_output_ratios = [
     ("GOOD", 6),
@@ -29,11 +28,11 @@ industry.economy_variations["BASIC_TROPIC"].prod_cargo_types_with_output_ratios 
 
 
 industry.economy_variations["BASIC_TEMPERATE"].enabled = True
-industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_input_ratios = [
-    ("WDPR", 4),
-    ("TEXT", 2),
-    ("MPAR", 2),
-    ("GLAS", 2),
+industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_requirements = [
+    ("WDPR", "required"),
+    ("TEXT", "required"),
+    ("MPAR", "optional"),
+    ("GLAS", "optional"),
 ]
 industry.economy_variations["BASIC_TEMPERATE"].prod_cargo_types_with_output_ratios = [
     ("GOOD", 6),

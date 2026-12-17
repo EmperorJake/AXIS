@@ -2,8 +2,9 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="edible_oil_refinery",
-    accept_cargos_with_input_ratios=[("OLSD", 6)],
+    accept_cargos_with_requirements=[("OLSD", "required")],
     prod_cargo_types_with_output_ratios=[("EOIL", 4), ("BIOM", 1)],
+    byproduct_cargo_types=["BIOM"],
     prob_in_game="7",
     prob_map_gen="7",
     map_colour="163",
@@ -15,8 +16,8 @@ industry = IndustrySecondary(
 industry.economy_variations["BASIC_TROPIC"].enabled = True
 
 industry.economy_variations["BASIC_TEMPERATE"].enabled = True
-industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_input_ratios = [
-    ("OLSD", 4),
+industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_requirements = [
+    ("OLSD", "required"),
 ]
 
 

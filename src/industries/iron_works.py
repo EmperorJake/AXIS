@@ -2,9 +2,9 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="iron_works",
-    accept_cargos_with_input_ratios=[("IORE", 3), ("WOOD", 3), ("SAND", 2)],
-    combined_cargos_boost_prod=True,
+    accept_cargos_with_requirements=[("IORE", "required"), ("WOOD", "optional"), ("SAND", "optional")],
     prod_cargo_types_with_output_ratios=[("STEL", 8)],
+    byproduct_cargo_types=["SLAG"],
     prob_in_game="3",
     prob_map_gen="5",
     map_colour="194",
@@ -15,10 +15,10 @@ industry = IndustrySecondary(
 
 
 industry.economy_variations["STEELTOWN"].enabled = True
-industry.economy_variations["STEELTOWN"].accept_cargos_with_input_ratios = [
-    ("IRON", 3),
-    ("ALUM", 3),
-    ("SAND", 2),
+industry.economy_variations["STEELTOWN"].accept_cargos_with_requirements = [
+    ("IRON", "required"),
+    ("ALUM", "optional"),
+    ("SAND", "optional"),
 ]
 industry.economy_variations["STEELTOWN"].prod_cargo_types_with_output_ratios = [
     ("MPAR", 7),
@@ -27,20 +27,20 @@ industry.economy_variations["STEELTOWN"].prod_cargo_types_with_output_ratios = [
 
 
 industry.economy_variations["BASIC_TROPIC"].enabled = True
-industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_input_ratios = [
-    ("IRON", 3),
-    ("COAL", 2),
-    ("SAND", 2),
+industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_requirements = [
+    ("IRON", "required"),
+    ("COAL", "required"),
+    ("SAND", "optional"),
 ]
 industry.economy_variations["BASIC_TROPIC"].prod_cargo_types_with_output_ratios = [
     ("MPAR", 6),
 ]
 
 industry.economy_variations["BASIC_TEMPERATE"].enabled = True
-industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_input_ratios = [
-    ("IRON", 3),
-    ("ALUM", 2),
-    ("SAND", 2),
+industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_requirements = [
+    ("IRON", "required"),
+    ("ALUM", "optional"),
+    ("SAND", "optional"),
 ]
 industry.economy_variations["BASIC_TEMPERATE"].prod_cargo_types_with_output_ratios = [
     ("MPAR", 6),

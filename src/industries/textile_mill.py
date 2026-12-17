@@ -2,8 +2,7 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="textile_mill",
-    accept_cargos_with_input_ratios=[("FICR", 6)],
-    combined_cargos_boost_prod=True,
+    accept_cargos_with_requirements=[("FICR", "required")],
     prod_cargo_types_with_output_ratios=[("TEXT", 8)],
     prob_in_game="3",
     prob_map_gen="5",
@@ -17,32 +16,32 @@ industry = IndustrySecondary(
 industry.economy_variations['BETTER_LIVING_THROUGH_CHEMISTRY'].enabled = True
 
 industry.economy_variations["IN_A_HOT_COUNTRY"].enabled = True
-industry.economy_variations["IN_A_HOT_COUNTRY"].accept_cargos_with_input_ratios = [
-    ("YARN", 6)
+industry.economy_variations["IN_A_HOT_COUNTRY"].accept_cargos_with_requirements = [
+    ("YARN", "required")
 ]
 industry.economy_variations["IN_A_HOT_COUNTRY"].prod_cargo_types_with_output_ratios = [
     ("TEXT", 8)
 ]
 
 industry.economy_variations["BASIC_TROPIC"].enabled = True
-industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_input_ratios = [
-    ("FICR", 5),
-    ("PLAS", 2),
-    ("ACET", 1),
+industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_requirements = [
+    ("FICR", "required"),
+    ("PLAS", "optional"),
+    ("ACET", "optional"),
 ]
 industry.economy_variations["BASIC_TROPIC"].prod_cargo_types_with_output_ratios = [
-    ("TEXT", 7),
-    ("GOOD", 4),
+    ("TEXT", 5),
+    ("GOOD", 3),
 ]
 
 industry.economy_variations["BASIC_TEMPERATE"].enabled = True
-industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_input_ratios = [
-    ("FICR", 4),
-    ("COAT", 2),
+industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_requirements = [
+    ("FICR", "required"),
+    ("COAT", "optional"),
 ]
 industry.economy_variations["BASIC_TEMPERATE"].prod_cargo_types_with_output_ratios = [
-    ("TEXT", 7),
-    ("GOOD", 4),
+    ("TEXT", 5),
+    ("GOOD", 3),
 ]
 
 industry.add_tile(

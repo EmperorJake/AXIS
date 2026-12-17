@@ -2,8 +2,7 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="stockyard",
-    accept_cargos_with_input_ratios=[("LVST", 6)],
-    combined_cargos_boost_prod=True,
+    accept_cargos_with_requirements=[("LVST", "required")],
     prod_cargo_types_with_output_ratios=[("FOOD", 8)],
     prob_in_game="3",
     prob_map_gen="5",
@@ -17,32 +16,32 @@ industry = IndustrySecondary(
 
 
 industry.economy_variations["BASIC_TEMPERATE"].enabled = True
-industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_input_ratios = [
-    ("LVST", 6),
-    ("MNSP", 2),  
+industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_requirements = [
+    ("LVST", "required"),
+    ("MNSP", "optional"),
 ]
 
 industry.economy_variations["BASIC_TROPIC"].enabled = True
-industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_input_ratios = [
-    ("LVST", 8),
-    ("SOAP", 2),
+industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_requirements = [
+    ("LVST", "required"),
+    ("SOAP", "optional"),
 ]
 industry.economy_variations["BASIC_TROPIC"].prod_cargo_types_with_output_ratios = [
     ("MEAT", 8),
 ]
 
 industry.economy_variations['BETTER_LIVING_THROUGH_CHEMISTRY'].enabled = True
-industry.economy_variations['BETTER_LIVING_THROUGH_CHEMISTRY'].accept_cargos_with_input_ratios = [('LVST', 6), ('MNSP', 1), ('ENUM', 1)]
+industry.economy_variations['BETTER_LIVING_THROUGH_CHEMISTRY'].accept_cargos_with_requirements = [('LVST', "required"), ('MNSP', "optional"), ('ENUM', "optional")]
 
 industry.economy_variations["IN_A_HOT_COUNTRY"].enabled = True
-industry.economy_variations["IN_A_HOT_COUNTRY"].accept_cargos_with_input_ratios = [
-    ("LVST", 6)
+industry.economy_variations["IN_A_HOT_COUNTRY"].accept_cargos_with_requirements = [
+    ("LVST", "required")
 ]
 
 industry.economy_variations["STEELTOWN"].enabled = True
-industry.economy_variations["STEELTOWN"].accept_cargos_with_input_ratios = [
-    ("LVST", 6),
-    ("SOAP", 2),
+industry.economy_variations["STEELTOWN"].accept_cargos_with_requirements = [
+    ("LVST", "required"),
+    ("SOAP", "optional"),
 ]
 industry.economy_variations["STEELTOWN"].prod_cargo_types_with_output_ratios = [
     ("FISH", 8),

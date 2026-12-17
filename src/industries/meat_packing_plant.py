@@ -2,9 +2,9 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="meat_packing_plant",
-    accept_cargos_with_input_ratios=[("FISH", 6), ("MNSP", 3), ("SALT", 2)],
-    combined_cargos_boost_prod=True,
+    accept_cargos_with_requirements=[("FISH", "required"), ("MNSP", "optional"), ("SALT", "optional")],
     prod_cargo_types_with_output_ratios=[("FOOD", 8)],
+    byproduct_cargo_types=["BIOM"],
     prob_in_game="3",
     prob_map_gen="5",
     map_colour="38",
@@ -17,14 +17,14 @@ industry = IndustrySecondary(
 industry.economy_variations["STEELTOWN"].enabled = True
 
 industry.economy_variations["BASIC_TROPIC"].enabled = True
-industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_input_ratios = [
-    ("MEAT", 4),
-    ("MNSP", 2),
-    ("ENUM", 2),
+industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_requirements = [
+    ("MEAT", "required"),
+    ("MNSP", "optional"),
+    ("ENUM", "optional"),
 ]
 industry.economy_variations["BASIC_TROPIC"].prod_cargo_types_with_output_ratios = [
-    ("FOOD", 6),
-    ("EOIL", 4),
+    ("FOOD", 5),
+    ("EOIL", 3),
     ("BIOM", 2),
 ]
 

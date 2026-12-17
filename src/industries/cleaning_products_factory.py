@@ -3,13 +3,12 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="cleaning_products_factory",
-    accept_cargos_with_input_ratios=[
-        ("COPR", 2),
-        ("STEL", 2),
-        ("STWR", 2),
-        ("PLAS", 2),
+    accept_cargos_with_requirements=[
+        ("COPR", "required"),
+        ("STEL", "optional"),
+        ("STWR", "optional"),
+        ("PLAS", "required"),
     ],
-    combined_cargos_boost_prod=True,
     prod_cargo_types_with_output_ratios=[("POWR", 8)],
     prob_in_game="7",
     prob_map_gen="8",
@@ -22,28 +21,28 @@ industry = IndustrySecondary(
 industry.economy_variations['BETTER_LIVING_THROUGH_CHEMISTRY'].enabled = True
 
 industry.economy_variations["STEELTOWN"].enabled = True
-industry.economy_variations["STEELTOWN"].accept_cargos_with_input_ratios = [
-    ("LYE_", 2),
-    ("SASH", 2),
-    ("SALT", 2),
-    ("NH3_", 2),
-    ("MNSP", 2),
+industry.economy_variations["STEELTOWN"].accept_cargos_with_requirements = [
+    ("LYE_", "required"),
+    ("SASH", "required"),
+    ("SALT", "optional"),
+    ("NH3_", "optional"),
+    ("MNSP", "optional"),
 ]
 industry.economy_variations["STEELTOWN"].prod_cargo_types_with_output_ratios = [
-    ("SOAP", 6),
-    ("GOOD", 4),
+    ("SOAP", 5),
+    ("GOOD", 3),
 ]
 
 industry.economy_variations["BASIC_TROPIC"].enabled = True
-industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_input_ratios = [
-    ("SASH", 2), 
-    ("PHAC", 2),  
-    ("ACET", 2),  
-    ("EOIL", 2),  
+industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_requirements = [
+    ("SASH", "required"),
+    ("PHAC", "optional"),
+    ("ACET", "optional"),
+    ("EOIL", "required"),
 ]
 industry.economy_variations["BASIC_TROPIC"].prod_cargo_types_with_output_ratios = [
-    ("SOAP", 6),
-    ("GOOD", 6),
+    ("SOAP", 4),
+    ("GOOD", 4),
 ]
 
 

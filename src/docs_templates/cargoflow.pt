@@ -8,6 +8,6 @@ digraph "${name}" {
     "${item.key}" [label="${item.name}", URL="${item.href}"${', shape=ellipse, fillcolor="#12566b"' if 'label' in item else ''}];
     </tal:item>
     <tal:edge repeat="edge flow.edges">
-    "${edge[0]}" -> "${edge[1]}" [URL="${edge[2]}"];
+    "${edge[0]}" -> "${edge[1]}" [URL="${edge[2]}"${', label="' + edge[3] + '", fontcolor="white"' if edge[3] else ''}${', style=dashed' if edge[3] == 'optional' else ''}];
     </tal:edge>
 }

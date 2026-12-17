@@ -2,9 +2,9 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="metal_workshop",
-    accept_cargos_with_input_ratios=[("STEL", 6), ("RFPR", 2)],
-    combined_cargos_boost_prod=True,
+    accept_cargos_with_requirements=[("STEL", "required"), ("RFPR", "optional")],
     prod_cargo_types_with_output_ratios=[("GOOD", 8)],
+    byproduct_cargo_types=["SCMT"],
     prob_in_game="3",
     prob_map_gen="5",
     map_colour="166",
@@ -15,22 +15,22 @@ industry = IndustrySecondary(
 )
 
 industry.economy_variations["BASIC_TEMPERATE"].enabled = True
-industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_input_ratios = [
-    ("STEL", 6),
-    ("ALUM", 6),
-    ("COAT", 2),
+industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_requirements = [
+    ("STEL", "required"),
+    ("ALUM", "optional"),
+    ("COAT", "optional"),
 ]
 industry.economy_variations["BASIC_TEMPERATE"].prod_cargo_types_with_output_ratios = [
-    ("MPAR", 8),
-    ("MNSP", 6),
+    ("MPAR", 5),
+    ("MNSP", 3),
 ]
 
 industry.economy_variations["STEELTOWN"].enabled = True
-industry.economy_variations["STEELTOWN"].accept_cargos_with_input_ratios = [
-    ("STSH", 2),
-    ("COAT", 2),
-    ("ZINC", 2),
-    ("STWR", 2),
+industry.economy_variations["STEELTOWN"].accept_cargos_with_requirements = [
+    ("STSH", "required"),
+    ("COAT", "optional"),
+    ("ZINC", "optional"),
+    ("STWR", "optional"),
 ]
 industry.economy_variations["STEELTOWN"].prod_cargo_types_with_output_ratios = [
     ("MNSP", 3),
@@ -39,15 +39,15 @@ industry.economy_variations["STEELTOWN"].prod_cargo_types_with_output_ratios = [
 ]
 
 industry.economy_variations["BASIC_TROPIC"].enabled = True
-industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_input_ratios = [
-    ("STEL", 2),
-    ("COPR", 2),
-    ("RAMT", 2),
-    ("SOAP", 2),
+industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_requirements = [
+    ("STEL", "required"),
+    ("COPR", "optional"),
+    ("RAMT", "optional"),
+    ("SOAP", "optional"),
 ]
 industry.economy_variations["BASIC_TROPIC"].prod_cargo_types_with_output_ratios = [
-    ("MPAR", 6),
-    ("GOOD", 4),
+    ("MPAR", 5),
+    ("GOOD", 3),
 ]
 
 industry.add_tile(

@@ -2,13 +2,12 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="component_factory",
-    accept_cargos_with_input_ratios=[
-        ("MPAR", 2),
-        ("PPAR", 2),
-        ("STAL", 2),
-        ("POWR", 2),
+    accept_cargos_with_requirements=[
+        ("MPAR", "required"),
+        ("PPAR", "optional"),
+        ("STAL", "optional"),
+        ("POWR", "optional"),
     ],
-    combined_cargos_boost_prod=True,
     prod_cargo_types_with_output_ratios=[("VPTS", 8)],
     prob_in_game="7",
     prob_map_gen="8",
@@ -26,26 +25,26 @@ industry.economy_variations[
 
 """
 industry.economy_variations['IN_A_HOT_COUNTRY'].enabled = True
-industry.economy_variations['IN_A_HOT_COUNTRY'].accept_cargos_with_input_ratios = [('FICR', 6), ('SASH', 2)]
+industry.economy_variations['IN_A_HOT_COUNTRY'].accept_cargos_with_requirements = [('FICR', 'required'), ('SASH', 'optional')]
 industry.economy_variations['IN_A_HOT_COUNTRY'].prod_cargo_types_with_output_ratios = [('YARN', 8)]
 """
 
 industry.economy_variations["BASIC_TROPIC"].enabled = True
-industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_input_ratios = [
-    ("MPAR", 2),
-    ("TYRE", 2),  
-    ("PLAS", 2),  
-    ("TEXT", 2),  
-    ("COAT", 2),  
+industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_requirements = [
+    ("MPAR", "required"),
+    ("TYRE", "optional"),
+    ("PLAS", "required"),
+    ("TEXT", "optional"),
+    ("COAT", "optional"),
 ]
 
 
 industry.economy_variations["BASIC_TEMPERATE"].enabled = True
-industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_input_ratios = [
-    ("MPAR", 2),
-    ("PLAS", 2),  
-    ("TEXT", 2),  
-    ("POWR", 2),  
+industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_requirements = [
+    ("MPAR", "required"),
+    ("PLAS", "required"),
+    ("TEXT", "optional"),
+    ("POWR", "optional"),
 ]
 
 industry.add_tile(

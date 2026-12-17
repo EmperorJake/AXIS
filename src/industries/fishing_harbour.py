@@ -2,8 +2,7 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="fishing_harbour",
-    accept_cargos_with_input_ratios=[("FISH", 6)],
-    combined_cargos_boost_prod=True,
+    accept_cargos_with_requirements=[("FISH", "required")],
     prod_cargo_types_with_output_ratios=[("FOOD", 8)],
     prob_in_game="10",
     prob_map_gen="10",
@@ -23,7 +22,7 @@ industry = IndustrySecondary(
 )
 
 industry.economy_variations["BASIC_TEMPERATE"].enabled = True
-industry.economy_variations['BASIC_TEMPERATE'].accept_cargos_with_input_ratios = [('FISH', 6), ('MNSP', 1)]
+industry.economy_variations['BASIC_TEMPERATE'].accept_cargos_with_requirements = [('FISH', "required"), ('MNSP', "optional")]
 
 
 industry.economy_variations["BASIC_TROPIC"].enabled = True
@@ -35,7 +34,7 @@ industry.economy_variations["BASIC_TROPIC"].prod_cargo_types_with_output_ratios 
 industry.economy_variations["BASIC_ARCTIC"].enabled = True
 
 industry.economy_variations['BETTER_LIVING_THROUGH_CHEMISTRY'].enabled = True
-industry.economy_variations['BETTER_LIVING_THROUGH_CHEMISTRY'].accept_cargos_with_input_ratios = [('FISH', 6), ('MNSP', 1), ('ENUM', 1)]
+industry.economy_variations['BETTER_LIVING_THROUGH_CHEMISTRY'].accept_cargos_with_requirements = [('FISH', "required"), ('MNSP', "optional"), ('ENUM', "optional")]
 
 
 

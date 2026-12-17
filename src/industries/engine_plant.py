@@ -2,8 +2,7 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="engine_plant",
-    accept_cargos_with_input_ratios=[("MPAR", 2), ("ALUM", 2), ("TYRE", 2), ("RFPR", 2)],
-    combined_cargos_boost_prod=True,
+    accept_cargos_with_requirements=[("MPAR", "required"), ("ALUM", "required"), ("TYRE", "optional"), ("RFPR", "optional")],
     prod_cargo_types_with_output_ratios=[
         ("VENG", 8)
     ],  # high engine plant production is unwanted as there is only one output cargo

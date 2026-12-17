@@ -2,9 +2,8 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="civil_explosives_facility",
-    accept_cargos_with_input_ratios=[("NHNO", 6), ("PETR", 2)],
+    accept_cargos_with_requirements=[("NHNO", "required"), ("PETR", "optional")],
     prod_cargo_types_with_output_ratios=[("BOOM", 8)],
-    combined_cargos_boost_prod=True,
     prob_in_game="3",
     prob_map_gen="5",
     map_colour="191",
@@ -17,11 +16,11 @@ industry = IndustrySecondary(
 industry.economy_variations['BETTER_LIVING_THROUGH_CHEMISTRY'].enabled = True
 
 industry.economy_variations["STEELTOWN"].enabled = True
-industry.economy_variations["STEELTOWN"].accept_cargos_with_input_ratios = [
-    ("NH3_", 4),
-    ("ACID", 2),
-    ("PLAS", 1),
-    ("PETR", 1),
+industry.economy_variations["STEELTOWN"].accept_cargos_with_requirements = [
+    ("NH3_", "required"),
+    ("ACID", "required"),
+    ("PLAS", "optional"),
+    ("PETR", "optional"),
 ]
 industry.economy_variations["STEELTOWN"].prod_cargo_types_with_output_ratios = [
     ("NHNO", 6),
@@ -30,14 +29,14 @@ industry.economy_variations["STEELTOWN"].prod_cargo_types_with_output_ratios = [
 
 
 industry.economy_variations["BASIC_TROPIC"].enabled = True
-industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_input_ratios = [
-    ("NITR", 2),
-    ("SUAC", 2),  
-    ("RFPR", 2),  
+industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_requirements = [
+    ("NITR", "required"),
+    ("SUAC", "required"),
+    ("RFPR", "optional"),
 ]
 industry.economy_variations["BASIC_TROPIC"].prod_cargo_types_with_output_ratios = [
-    ("BOOM", 6),
-    ("FERT", 4),
+    ("BOOM", 5),
+    ("FERT", 3),
 ]
 
 industry.add_tile(

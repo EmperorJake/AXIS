@@ -2,8 +2,7 @@ from industry import IndustrySecondary, TileLocationChecks
 
 industry = IndustrySecondary(
     id="food_processor",
-    accept_cargos_with_input_ratios=[("BEAN", 6), ("FRUT", 6)],
-    combined_cargos_boost_prod=True,
+    accept_cargos_with_requirements=[("BEAN", "optional"), ("FRUT", "required")],
     prod_cargo_types_with_output_ratios=[("FOOD", 8)],
     prob_in_game="3",
     prob_map_gen="5",
@@ -14,21 +13,21 @@ industry = IndustrySecondary(
 )
 
 industry.economy_variations["BASIC_TROPIC"].enabled = True
-industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_input_ratios = [
-    ("SUGR", 6),
-    ("FRUT", 6),
-    ("MEAT", 6),
-    ("ENUM", 2),
-    ("EOIL", 2),
-    ("MNSP", 2),
+industry.economy_variations["BASIC_TROPIC"].accept_cargos_with_requirements = [
+    ("SUGR", "optional"),
+    ("FRUT", "required"),
+    ("MEAT", "optional"),
+    ("ENUM", "optional"),
+    ("EOIL", "optional"),
+    ("MNSP", "optional"),
 ]
 
 
 
 industry.economy_variations["IN_A_HOT_COUNTRY"].enabled = True
-industry.economy_variations["IN_A_HOT_COUNTRY"].accept_cargos_with_input_ratios = [
-    ("NUTS", 6),
-    ("FRUT", 6),
+industry.economy_variations["IN_A_HOT_COUNTRY"].accept_cargos_with_requirements = [
+    ("NUTS", "optional"),
+    ("FRUT", "required"),
 ]
 industry.economy_variations["IN_A_HOT_COUNTRY"].prod_cargo_types_with_output_ratios = [
     ("EOIL", 4),
@@ -36,21 +35,21 @@ industry.economy_variations["IN_A_HOT_COUNTRY"].prod_cargo_types_with_output_rat
 ]
 
 industry.economy_variations["STEELTOWN"].enabled = True
-industry.economy_variations["STEELTOWN"].accept_cargos_with_input_ratios = [
-    ("FRUT", 4),
-    ("FISH", 4),
-    ("MNSP", 2),
-    ("SALT", 2),
+industry.economy_variations["STEELTOWN"].accept_cargos_with_requirements = [
+    ("FRUT", "required"),
+    ("FISH", "optional"),
+    ("MNSP", "optional"),
+    ("SALT", "optional"),
 
 ]
 
 industry.economy_variations["BASIC_TEMPERATE"].enabled = True
-industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_input_ratios = [
-    ("FRUT", 4),
-    ("FISH", 4),
-    ("EOIL", 4),
-    ("MNSP", 2),
-    ("SALT", 2),
+industry.economy_variations["BASIC_TEMPERATE"].accept_cargos_with_requirements = [
+    ("FRUT", "required"),
+    ("FISH", "optional"),
+    ("EOIL", "optional"),
+    ("MNSP", "optional"),
+    ("SALT", "optional"),
 
 ]
 
