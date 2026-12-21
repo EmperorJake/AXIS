@@ -8,7 +8,7 @@ cargo = Cargo(
     sprite="NEW_CARGO_SPRITE",
     weight="1.0",
     is_freight="1",
-    cargo_classes="bitmask(CC_OPEN_BULK, CC_WEIRD, CC_NON_POTABLE)",  # Retain a food-grade flag for the FIRS bulk class.
+    cargo_classes="bitmask(CC_OPEN_BULK, CC_WEIRD, CC_POTABLE)",
     cargo_label="SGCN",
     # apart from TOWNGROWTH_PASSENGERS and TOWNGROWTH_MAIL, FIRS does not set any town growth effects; this has the intended effect of disabling food / water requirements for towns in desert and above snowline
     town_growth_effect="TOWNGROWTH_NONE",
