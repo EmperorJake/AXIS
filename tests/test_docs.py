@@ -199,6 +199,9 @@ class ManualTests(unittest.TestCase):
         for path in [*self.pages, DOCS / "readme.txt", DOCS / "changelog.txt"]:
             text = path.read_text(encoding="utf-8")
             self.assertIn("AXIS", text, path)
+            if path.name in ("changelog.html", "changelog.txt"):
+                # Versioned upstream references in release notes are intentional.
+                text = re.sub(r"\bFIRS \d+\.\d+\.\d+\b", "", text)
             self.assertNotRegex(text, r"(?i)\bfirs\b|NO[ _]NAME|\$\{|\b(?:TTD_)?STR_\w+", path)
 
 

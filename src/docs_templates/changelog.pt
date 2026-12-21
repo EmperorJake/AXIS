@@ -2,7 +2,9 @@
 
 ## 2.4.0
 
-- Secondary industries now show required and optional inputs. Deliver every required cargo at least once every three months. Turn off **Require inputs for secondary industries** to use any accepted cargo.
+- Rebalanced secondary production across all three economies and removed the production bonus for supplying multiple cargos. Each processed cargo unit now contributes equally, and regular products have a combined output limit of 100% of processed inputs. Residual byproducts such as sulphur, slag and scrap metal can be produced in addition to this limit.
+- Secondary industries now show required and optional inputs. Deliver every required cargo at least once every three months. While a requirement is unmet, deliveries are consumed without producing output. Turn off **Require inputs for secondary industries** to use any accepted cargo.
+- Aligned shared cargo classes with FIRS 5.2.0 and reviewed AXIS-exclusive cargos against FRAX conventions. Oil, refined oil, petrol and several industrial liquids now use bulk liquid handling only. Sugar beet and sugar cane use food-grade transport, alumina supports covered and powder bulk, and ferroalloy supports both open bulk and piece goods.
 - Turn off **Allow farms to plant fields** to leave the land around farms free for landscaping. Both new settings are on by default.
 - Mixed Farms in Extreme Classic now produce Grain and Livestock. Grain replaces Oil Seeds.
 - Food, Goods and Vehicles once again have town growth effects. Vehicles use the water effect.
